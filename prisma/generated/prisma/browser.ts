@@ -23,42 +23,12 @@ export * from './enums.js';
  */
 export type Event = Prisma.EventModel
 /**
- * Model Fighter
- * 
- */
-export type Fighter = Prisma.FighterModel
-/**
  * Model Fight
  * 
  */
 export type Fight = Prisma.FightModel
 /**
- * Model FightStat
- * 
- */
-export type FightStat = Prisma.FightStatModel
-/**
- * Model Influence
- * 
- */
-export type Influence = Prisma.InfluenceModel
-/**
- * Model FightSource
- * 
- */
-export type FightSource = Prisma.FightSourceModel
-/**
- * Model EventSource
- * 
- */
-export type EventSource = Prisma.EventSourceModel
-/**
  * Model AIAnalysis
  * 
  */
 export type AIAnalysis = Prisma.AIAnalysisModel
-/**
- * Model AnalysisSource
- * 
- */
-export type AnalysisSource = Prisma.AnalysisSourceModel

@@ -9,12 +9,6 @@
  * 🟢 You can import this file directly.
  */
 export type * from './models/Event.js'
-export type * from './models/Fighter.js'
 export type * from './models/Fight.js'
-export type * from './models/FightStat.js'
-export type * from './models/Influence.js'
-export type * from './models/FightSource.js'
-export type * from './models/EventSource.js'
 export type * from './models/AIAnalysis.js'
-export type * from './models/AnalysisSource.js'
 export type * from './commonInputTypes.js'

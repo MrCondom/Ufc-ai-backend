@@ -5,40 +5,41 @@ import { PrismaService } from '../prisma/prisma.service';
 export class EventService {
   constructor(private prisma: PrismaService) {}
 
-  async create(
-    name: string,
-    startAt: Date,
-    endAt?: Date,
-    location?: string,
-    publicationStatus?: string,
-  ) {
-    return this.prisma.event.create({
-      data: {
-        name,
-        startAt,
-        endAt,
-        location,
-        publicationStatus: publicationStatus ?? 'DRAFT',
-        publishedAt: publicationStatus === 'PUBLISHED' ? new Date() : undefined,
-      },
-    });
-  }
+  private getEventStatus(event: any): string {
+    const externalStatus = String(event.externalStatus ?? '')
+      .trim()
+      .toLowerCase()
+      .replace(/[\s-]+/g, '_');
 
-  private getEventPhase(startAt: Date, endAt: Date | null) {
-    const now = new Date();
-
-    const effectiveEndAt =
-      endAt ?? new Date(startAt.getTime() + 6 * 60 * 60 * 1000);
-
-    if (now < startAt) {
-      return 'UPCOMING';
-    }
-
-    if (now <= effectiveEndAt) {
+    if (
+      ['live', 'in_progress', 'ongoing'].includes(externalStatus)
+    ) {
       return 'LIVE';
     }
 
-    return 'PAST';
+    if (
+      ['completed', 'complete', 'finished', 'final'].includes(
+        externalStatus,
+      )
+    ) {
+      return 'COMPLETED';
+    }
+
+    if (
+      event.fights.length > 0 &&
+      event.fights.every(
+        (fight: any) =>
+          fight.resultData !== null || fight.method !== null,
+      )
+    ) {
+      return 'COMPLETED';
+    }
+
+    if (event.startAt && new Date(event.startAt) < new Date()) {
+      return 'COMPLETED';
+    }
+
+    return 'UPCOMING';
   }
 
   async findAll() {
@@ -47,13 +48,17 @@ export class EventService {
         startAt: 'asc',
       },
       include: {
-        fights: true,
+        fights: {
+          orderBy: {
+            cardOrder: 'asc',
+          },
+        },
       },
     });
 
     return events.map((event) => ({
       ...event,
-      phase: this.getEventPhase(event.startAt, event.endAt),
+      status: this.getEventStatus(event),
     }));
   }
 
@@ -61,7 +66,18 @@ export class EventService {
     const event = await this.prisma.event.findUnique({
       where: { id },
       include: {
-        fights: true,
+        fights: {
+          orderBy: {
+            cardOrder: 'asc',
+          },
+          include: {
+            analyses: {
+              orderBy: {
+                createdAt: 'desc',
+              },
+            },
+          },
+        },
       },
     });
 
@@ -71,49 +87,7 @@ export class EventService {
 
     return {
       ...event,
-      phase: this.getEventPhase(event.startAt, event.endAt),
+      status: this.getEventStatus(event),
     };
-  }
-
-  async update(
-    id: string,
-    data: {
-      name?: string;
-      startAt?: Date;
-      endAt?: Date | null;
-      location?: string | null;
-      publicationStatus?: string;
-    },
-  ) {
-    const existingEvent = await this.findOne(id);
-
-    const updateData: typeof data & {
-      publishedAt?: Date | null;
-    } = { ...data };
-
-    if (data.publicationStatus === 'PUBLISHED') {
-      updateData.publishedAt = existingEvent.publishedAt ?? new Date();
-    }
-
-    if (data.publicationStatus === 'DRAFT') {
-      updateData.publishedAt = null;
-    }
-
-    if (data.publicationStatus === 'CANCELLED') {
-      updateData.publishedAt = existingEvent.publishedAt;
-    }
-
-    return this.prisma.event.update({
-      where: { id },
-      data: updateData,
-    });
-  }
-
-  async remove(id: string) {
-    await this.findOne(id);
-
-    return this.prisma.event.delete({
-      where: { id },
-    });
   }
 }

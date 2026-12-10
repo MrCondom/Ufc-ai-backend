@@ -1,11 +1,11 @@
 import { Module } from '@nestjs/common';
 import { AnalysisController } from './analysis.controller';
 import { AnalysisService } from './analysis.service';
-import { FightModule } from '../fight/fight.module';
+import { PrismaModule } from '../prisma/prisma.module';
 import { AiModule } from '../ai/ai.module';
 
 @Module({
-  imports: [FightModule, AiModule],
+  imports: [PrismaModule, AiModule],
   controllers: [AnalysisController],
   providers: [AnalysisService],
 })

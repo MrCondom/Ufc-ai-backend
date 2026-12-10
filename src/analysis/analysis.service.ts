@@ -4,80 +4,93 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
-import { FightService } from '../fight/fight.service';
 import { OpenAIService } from '../ai/openai.service';
 
 @Injectable()
 export class AnalysisService {
   constructor(
-    private prisma: PrismaService,
-    private fightService: FightService,
-    private openAIService: OpenAIService,
+    private readonly prisma: PrismaService,
+    private readonly openAIService: OpenAIService,
   ) {}
+
+  private getEffectiveEventStatus(event: any, fights: any[]): string {
+    const externalStatus = String(event.externalStatus ?? '')
+      .trim()
+      .toLowerCase()
+      .replace(/[\s-]+/g, '_');
+
+    if (['live', 'in_progress', 'ongoing'].includes(externalStatus)) {
+      return 'LIVE';
+    }
+
+    if (['completed', 'complete', 'finished', 'final'].includes(externalStatus)) {
+      return 'COMPLETED';
+    }
+
+    if (
+      fights.length > 0 &&
+      fights.every(
+        (fight) => fight.resultData != null || fight.method != null,
+      )
+    ) {
+      return 'COMPLETED';
+    }
+
+    if (event.startAt && new Date(event.startAt) < new Date()) {
+      return 'COMPLETED';
+    }
+
+    return 'UPCOMING';
+  }
 
   private buildAnalysisInput(fight: any) {
     return {
       event: {
+        externalId: fight.event.externalId,
         name: fight.event.name,
+        shortTitle: fight.event.shortTitle,
         startAt: fight.event.startAt,
-        endAt: fight.event.endAt,
-        location: fight.event.location,
-        publicationStatus: fight.event.publicationStatus,
-        sources: fight.event.sources,
+        timezone: fight.event.timezone,
+        venue: fight.event.venue,
+        city: fight.event.city,
+        region: fight.event.region,
+        country: fight.event.country,
+        externalData: fight.event.externalData,
       },
-
       fight: {
-        id: fight.id,
-        cardType: fight.cardType,
+        externalId: fight.externalId,
         cardOrder: fight.cardOrder,
-        status: fight.status,
-        sources: fight.sources,
+        cardSection: fight.cardSection,
+        weightClass: fight.weightClass,
+        divisionSlug: fight.divisionSlug,
+        scheduledRounds: fight.scheduledRounds,
+        isTitleFight: fight.isTitleFight,
+        isMainEvent: fight.isMainEvent,
+        externalData: fight.externalData,
+        previousMatchups: fight.previousMatchups,
       },
-
       fighterA: {
-        id: fight.fighterA.id,
-        name: fight.fighterA.name,
-        nickname: fight.fighterA.nickname,
-        wins: fight.fighterA.wins,
-        losses: fight.fighterA.losses,
-        draws: fight.fighterA.draws,
-        koWins: fight.fighterA.koWins,
-        submissionWins: fight.fighterA.submissionWins,
-        decisionWins: fight.fighterA.decisionWins,
-        height: fight.fighterA.height,
-        reach: fight.fighterA.reach,
-        stance: fight.fighterA.stance,
-        recentStats: fight.fighterA.fightStats,
-        influences: fight.fighterA.influences,
+        id: fight.fighterAExternalId,
+        name: fight.fighterAName,
+        ...fight.fighterAData,
       },
-
       fighterB: {
-        id: fight.fighterB.id,
-        name: fight.fighterB.name,
-        nickname: fight.fighterB.nickname,
-        wins: fight.fighterB.wins,
-        losses: fight.fighterB.losses,
-        draws: fight.fighterB.draws,
-        koWins: fight.fighterB.koWins,
-        submissionWins: fight.fighterB.submissionWins,
-        decisionWins: fight.fighterB.decisionWins,
-        height: fight.fighterB.height,
-        reach: fight.fighterB.reach,
-        stance: fight.fighterB.stance,
-        recentStats: fight.fighterB.fightStats,
-        influences: fight.fighterB.influences,
+        id: fight.fighterBExternalId,
+        name: fight.fighterBName,
+        ...fight.fighterBData,
       },
-
-      currentFightStats: fight.stats,
-
-      fightInfluences: fight.influences,
     };
   }
 
   async generate(fightId: string) {
     const fight = await this.prisma.fight.findUnique({
-      where: {
-        id: fightId,
+      where: { id: fightId },
+      include: {
+        event: {
+          include: {
+            fights: true,
+          },
+        },
       },
     });
 
@@ -85,7 +98,12 @@ export class AnalysisService {
       throw new NotFoundException('Fight not found');
     }
 
-    if (fight.status !== 'UPCOMING') {
+    const eventStatus = this.getEffectiveEventStatus(
+      fight.event,
+      fight.event.fights,
+    );
+
+    if (fight.status !== 'UPCOMING' || eventStatus !== 'UPCOMING') {
       throw new BadRequestException(
         'Analysis can only be generated for an upcoming fight',
       );
@@ -94,33 +112,16 @@ export class AnalysisService {
     const existingAnalysis = await this.prisma.aIAnalysis.findFirst({
       where: {
         fightId: fight.id,
-        expiresAt: {
-          gt: new Date(),
-        },
+        expiresAt: { gt: new Date() },
       },
-      orderBy: {
-        createdAt: 'desc',
-      },
-      include: {
-        fight: {
-          include: {
-            event: true,
-            fighterA: true,
-            fighterB: true,
-          },
-        },
-        sources: true,
-      },
+      orderBy: { createdAt: 'desc' },
     });
 
     if (existingAnalysis) {
       return existingAnalysis;
     }
 
-    const fullFight = await this.fightService.getAnalysisContext(fightId);
-
-    const analysisInput = this.buildAnalysisInput(fullFight);
-
+    const analysisInput = this.buildAnalysisInput(fight);
     const aiResult = await this.openAIService.analyze(analysisInput);
 
     const probabilityTotal =
@@ -134,8 +135,8 @@ export class AnalysisService {
 
     if (
       aiResult.predictedMethod !== 'DRAW' &&
-      aiResult.predictedWinnerId !== fight.fighterAId &&
-      aiResult.predictedWinnerId !== fight.fighterBId
+      aiResult.predictedWinnerId !== fight.fighterAExternalId &&
+      aiResult.predictedWinnerId !== fight.fighterBExternalId
     ) {
       throw new BadRequestException('AI returned an invalid predicted winner');
     }
@@ -147,134 +148,56 @@ export class AnalysisService {
       throw new BadRequestException('AI returned an invalid winner for a draw');
     }
 
+    const matchupSnapshot = {
+      event: {
+        externalId: fight.event.externalId,
+        name: fight.event.name,
+        startAt: fight.event.startAt,
+      },
+      fight: {
+        externalId: fight.externalId,
+        cardOrder: fight.cardOrder,
+        cardSection: fight.cardSection,
+        weightClass: fight.weightClass,
+        scheduledRounds: fight.scheduledRounds,
+        isTitleFight: fight.isTitleFight,
+        isMainEvent: fight.isMainEvent,
+      },
+      fighterA: {
+        externalId: fight.fighterAExternalId,
+        name: fight.fighterAName,
+        data: fight.fighterAData,
+      },
+      fighterB: {
+        externalId: fight.fighterBExternalId,
+        name: fight.fighterBName,
+        data: fight.fighterBData,
+      },
+    };
+
     const expiresAt = new Date(Date.now() + 15 * 60 * 60 * 1000);
 
-    const sourceMap = new Map<
-      string,
-      {
-        type: string;
-        title: string | null;
-        url: string | null;
-        content: string | null;
-      }
-    >();
-
-    /*
-     * Snapshot fight-specific influences.
-     */
-    for (const influence of fullFight.influences) {
-      const key = [
-        'INFLUENCE',
-        influence.type,
-        influence.content,
-        influence.sourceUrl ?? '',
-      ].join('|');
-
-      sourceMap.set(key, {
-        type: `INFLUENCE_${influence.type}`,
-        title: influence.source ?? null,
-        url: influence.sourceUrl ?? null,
-        content: influence.content,
-      });
-    }
-
-    for (const fighter of [fullFight.fighterA, fullFight.fighterB]) {
-      for (const influence of fighter.influences) {
-        const key = [
-          'FIGHTER_INFLUENCE',
-          fighter.id,
-          influence.type,
-          influence.content,
-          influence.sourceUrl ?? '',
-        ].join('|');
-
-        sourceMap.set(key, {
-          type: `FIGHTER_INFLUENCE_${influence.type}`,
-          title: influence.source ?? null,
-          url: influence.sourceUrl ?? null,
-          content: `${fighter.name}: ${influence.content}`,
-        });
-      }
-    }
-
-    for (const source of fullFight.sources) {
-      const key = [
-        'FIGHT_SOURCE',
-        source.type,
-        source.title ?? '',
-        source.url ?? '',
-        source.content ?? '',
-      ].join('|');
-
-      sourceMap.set(key, {
-        type: `FIGHT_SOURCE_${source.type}`,
-        title: source.title ?? null,
-        url: source.url ?? null,
-        content: source.content ?? null,
-      });
-    }
-
-    for (const source of fullFight.event.sources) {
-      const key = [
-        'EVENT_SOURCE',
-        source.type,
-        source.title ?? '',
-        source.url ?? '',
-        source.content ?? '',
-      ].join('|');
-
-      sourceMap.set(key, {
-        type: `EVENT_SOURCE_${source.type}`,
-        title: source.title ?? null,
-        url: source.url ?? null,
-        content: source.content ?? null,
-      });
-    }
-
-    const analysis = await this.prisma.aIAnalysis.create({
+    return this.prisma.aIAnalysis.create({
       data: {
         fightId: fight.id,
-
         fighterAProbability: aiResult.fighterAProbability,
-
         fighterBProbability: aiResult.fighterBProbability,
-
         predictedWinnerId: aiResult.predictedWinnerId,
-
         predictedMethod: aiResult.predictedMethod,
-
         reason: aiResult.reason,
-
-        expiresAt,
-
+        matchupSnapshot,
+        sources: Array.isArray((aiResult as any).sources)
+          ? (aiResult as any).sources
+          : [],
         sourceVersion: 'openai-v1',
-
-        sources: {
-          create: Array.from(sourceMap.values()),
-        },
-      },
-
-      include: {
-        fight: {
-          include: {
-            event: true,
-            fighterA: true,
-            fighterB: true,
-          },
-        },
-
-        sources: true,
+        expiresAt,
       },
     });
-
-    return analysis;
   }
 
   async findLatest(fightId: string) {
     const fight = await this.prisma.fight.findUnique({
-      where: {
-        id: fightId,
-      },
+      where: { id: fightId },
     });
 
     if (!fight) {
@@ -282,15 +205,8 @@ export class AnalysisService {
     }
 
     const analysis = await this.prisma.aIAnalysis.findFirst({
-      where: {
-        fightId,
-      },
-      orderBy: {
-        createdAt: 'desc',
-      },
-      include: {
-        sources: true,
-      },
+      where: { fightId },
+      orderBy: { createdAt: 'desc' },
     });
 
     if (!analysis) {
@@ -301,29 +217,18 @@ export class AnalysisService {
   }
 
   async findValid(fightId: string) {
-    const analysis = await this.prisma.aIAnalysis.findFirst({
+    return this.prisma.aIAnalysis.findFirst({
       where: {
         fightId,
-        expiresAt: {
-          gt: new Date(),
-        },
+        expiresAt: { gt: new Date() },
       },
-      orderBy: {
-        createdAt: 'desc',
-      },
-      include: {
-        sources: true,
-      },
+      orderBy: { createdAt: 'desc' },
     });
-
-    return analysis;
   }
 
   async findAllForFight(fightId: string) {
     const fight = await this.prisma.fight.findUnique({
-      where: {
-        id: fightId,
-      },
+      where: { id: fightId },
     });
 
     if (!fight) {
@@ -331,33 +236,8 @@ export class AnalysisService {
     }
 
     return this.prisma.aIAnalysis.findMany({
-      where: {
-        fightId,
-      },
-      orderBy: {
-        createdAt: 'desc',
-      },
-      include: {
-        sources: true,
-      },
-    });
-  }
-
-  async remove(id: string) {
-    const analysis = await this.prisma.aIAnalysis.findUnique({
-      where: {
-        id,
-      },
-    });
-
-    if (!analysis) {
-      throw new NotFoundException('Analysis not found');
-    }
-
-    return this.prisma.aIAnalysis.delete({
-      where: {
-        id,
-      },
+      where: { fightId },
+      orderBy: { createdAt: 'desc' },
     });
   }
 }

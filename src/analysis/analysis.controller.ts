@@ -1,4 +1,4 @@
-import { Controller, Get, Param, Post, Delete } from '@nestjs/common';
+import { Controller, Get, Param, Post } from '@nestjs/common';
 import { AnalysisService } from './analysis.service';
 
 @Controller('analyses')
@@ -23,10 +23,5 @@ export class AnalysisController {
   @Get(':fightId')
   findLatest(@Param('fightId') fightId: string) {
     return this.analysisService.findLatest(fightId);
-  }
-
-  @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.analysisService.remove(id);
   }
 }

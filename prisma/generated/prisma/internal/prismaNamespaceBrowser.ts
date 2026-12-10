@@ -52,14 +52,8 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   Event: 'Event',
-  Fighter: 'Fighter',
   Fight: 'Fight',
-  FightStat: 'FightStat',
-  Influence: 'Influence',
-  FightSource: 'FightSource',
-  EventSource: 'EventSource',
-  AIAnalysis: 'AIAnalysis',
-  AnalysisSource: 'AnalysisSource'
+  AIAnalysis: 'AIAnalysis'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -80,12 +74,26 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 
 export const EventScalarFieldEnum = {
   id: 'id',
+  externalId: 'externalId',
+  slug: 'slug',
   name: 'name',
+  shortTitle: 'shortTitle',
+  organization: 'organization',
+  sport: 'sport',
   startAt: 'startAt',
-  endAt: 'endAt',
-  location: 'location',
-  publicationStatus: 'publicationStatus',
-  publishedAt: 'publishedAt',
+  mainCardAt: 'mainCardAt',
+  prelimsAt: 'prelimsAt',
+  earlyPrelimsAt: 'earlyPrelimsAt',
+  timezone: 'timezone',
+  status: 'status',
+  externalStatus: 'externalStatus',
+  venue: 'venue',
+  city: 'city',
+  region: 'region',
+  country: 'country',
+  isPpv: 'isPpv',
+  isTitleCard: 'isTitleCard',
+  externalData: 'externalData',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -93,107 +101,46 @@ export const EventScalarFieldEnum = {
 export type EventScalarFieldEnum = (typeof EventScalarFieldEnum)[keyof typeof EventScalarFieldEnum]
 
 
-export const FighterScalarFieldEnum = {
-  id: 'id',
-  name: 'name',
-  nickname: 'nickname',
-  wins: 'wins',
-  losses: 'losses',
-  draws: 'draws',
-  koWins: 'koWins',
-  submissionWins: 'submissionWins',
-  decisionWins: 'decisionWins',
-  height: 'height',
-  reach: 'reach',
-  stance: 'stance',
-  dateOfBirth: 'dateOfBirth',
-  imageUrl: 'imageUrl',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type FighterScalarFieldEnum = (typeof FighterScalarFieldEnum)[keyof typeof FighterScalarFieldEnum]
-
-
 export const FightScalarFieldEnum = {
   id: 'id',
+  externalId: 'externalId',
   eventId: 'eventId',
-  fighterAId: 'fighterAId',
-  fighterBId: 'fighterBId',
-  cardType: 'cardType',
   cardOrder: 'cardOrder',
+  cardSection: 'cardSection',
+  weightClass: 'weightClass',
+  divisionSlug: 'divisionSlug',
+  scheduledRounds: 'scheduledRounds',
+  isTitleFight: 'isTitleFight',
+  isMainEvent: 'isMainEvent',
   status: 'status',
-  winnerId: 'winnerId',
+  externalStatus: 'externalStatus',
+  fighterAExternalId: 'fighterAExternalId',
+  fighterAName: 'fighterAName',
+  fighterAData: 'fighterAData',
+  fighterBExternalId: 'fighterBExternalId',
+  fighterBName: 'fighterBName',
+  fighterBData: 'fighterBData',
+  previousMatchups: 'previousMatchups',
+  winnerExternalId: 'winnerExternalId',
   method: 'method',
-  round: 'round',
+  methodNormalized: 'methodNormalized',
+  finishDetail: 'finishDetail',
+  finishPosition: 'finishPosition',
+  finishTarget: 'finishTarget',
+  resultRound: 'resultRound',
+  resultTime: 'resultTime',
+  resultTimeSeconds: 'resultTimeSeconds',
+  resultDetails: 'resultDetails',
+  referee: 'referee',
+  bonus: 'bonus',
+  resultData: 'resultData',
+  resultSyncedAt: 'resultSyncedAt',
+  externalData: 'externalData',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type FightScalarFieldEnum = (typeof FightScalarFieldEnum)[keyof typeof FightScalarFieldEnum]
-
-
-export const FightStatScalarFieldEnum = {
-  id: 'id',
-  fightId: 'fightId',
-  fighterId: 'fighterId',
-  significantStrikesLanded: 'significantStrikesLanded',
-  significantStrikesAttempted: 'significantStrikesAttempted',
-  totalStrikesLanded: 'totalStrikesLanded',
-  totalStrikesAttempted: 'totalStrikesAttempted',
-  takedownsLanded: 'takedownsLanded',
-  takedownsAttempted: 'takedownsAttempted',
-  submissionAttempts: 'submissionAttempts',
-  knockdowns: 'knockdowns',
-  reversals: 'reversals',
-  controlTimeSeconds: 'controlTimeSeconds',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type FightStatScalarFieldEnum = (typeof FightStatScalarFieldEnum)[keyof typeof FightStatScalarFieldEnum]
-
-
-export const InfluenceScalarFieldEnum = {
-  id: 'id',
-  fighterId: 'fighterId',
-  fightId: 'fightId',
-  type: 'type',
-  content: 'content',
-  source: 'source',
-  sourceUrl: 'sourceUrl',
-  active: 'active',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type InfluenceScalarFieldEnum = (typeof InfluenceScalarFieldEnum)[keyof typeof InfluenceScalarFieldEnum]
-
-
-export const FightSourceScalarFieldEnum = {
-  id: 'id',
-  fightId: 'fightId',
-  type: 'type',
-  title: 'title',
-  url: 'url',
-  content: 'content',
-  createdAt: 'createdAt'
-} as const
-
-export type FightSourceScalarFieldEnum = (typeof FightSourceScalarFieldEnum)[keyof typeof FightSourceScalarFieldEnum]
-
-
-export const EventSourceScalarFieldEnum = {
-  id: 'id',
-  eventId: 'eventId',
-  type: 'type',
-  title: 'title',
-  url: 'url',
-  content: 'content',
-  createdAt: 'createdAt'
-} as const
-
-export type EventSourceScalarFieldEnum = (typeof EventSourceScalarFieldEnum)[keyof typeof EventSourceScalarFieldEnum]
 
 
 export const AIAnalysisScalarFieldEnum = {
@@ -204,25 +151,14 @@ export const AIAnalysisScalarFieldEnum = {
   predictedWinnerId: 'predictedWinnerId',
   predictedMethod: 'predictedMethod',
   reason: 'reason',
+  matchupSnapshot: 'matchupSnapshot',
+  sources: 'sources',
+  sourceVersion: 'sourceVersion',
   createdAt: 'createdAt',
-  expiresAt: 'expiresAt',
-  sourceVersion: 'sourceVersion'
+  expiresAt: 'expiresAt'
 } as const
 
 export type AIAnalysisScalarFieldEnum = (typeof AIAnalysisScalarFieldEnum)[keyof typeof AIAnalysisScalarFieldEnum]
-
-
-export const AnalysisSourceScalarFieldEnum = {
-  id: 'id',
-  analysisId: 'analysisId',
-  type: 'type',
-  title: 'title',
-  url: 'url',
-  content: 'content',
-  createdAt: 'createdAt'
-} as const
-
-export type AnalysisSourceScalarFieldEnum = (typeof AnalysisSourceScalarFieldEnum)[keyof typeof AnalysisSourceScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -233,12 +169,36 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
+
+
 export const QueryMode = {
   default: 'default',
   insensitive: 'insensitive'
 } as const
 
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
 
 export const NullsOrder = {

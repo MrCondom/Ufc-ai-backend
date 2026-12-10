@@ -398,14 +398,8 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 export const ModelName = {
   Event: 'Event',
-  Fighter: 'Fighter',
   Fight: 'Fight',
-  FightStat: 'FightStat',
-  Influence: 'Influence',
-  FightSource: 'FightSource',
-  EventSource: 'EventSource',
-  AIAnalysis: 'AIAnalysis',
-  AnalysisSource: 'AnalysisSource'
+  AIAnalysis: 'AIAnalysis'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -421,7 +415,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "event" | "fighter" | "fight" | "fightStat" | "influence" | "fightSource" | "eventSource" | "aIAnalysis" | "analysisSource"
+    modelProps: "event" | "fight" | "aIAnalysis"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -499,80 +493,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    Fighter: {
-      payload: Prisma.$FighterPayload<ExtArgs>
-      fields: Prisma.FighterFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.FighterFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FighterPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.FighterFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FighterPayload>
-        }
-        findFirst: {
-          args: Prisma.FighterFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FighterPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.FighterFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FighterPayload>
-        }
-        findMany: {
-          args: Prisma.FighterFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FighterPayload>[]
-        }
-        create: {
-          args: Prisma.FighterCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FighterPayload>
-        }
-        createMany: {
-          args: Prisma.FighterCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.FighterCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FighterPayload>[]
-        }
-        delete: {
-          args: Prisma.FighterDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FighterPayload>
-        }
-        update: {
-          args: Prisma.FighterUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FighterPayload>
-        }
-        deleteMany: {
-          args: Prisma.FighterDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.FighterUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.FighterUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FighterPayload>[]
-        }
-        upsert: {
-          args: Prisma.FighterUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FighterPayload>
-        }
-        aggregate: {
-          args: Prisma.FighterAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateFighter>
-        }
-        groupBy: {
-          args: Prisma.FighterGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.FighterGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.FighterCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.FighterCountAggregateOutputType> | number
-        }
-      }
-    }
     Fight: {
       payload: Prisma.$FightPayload<ExtArgs>
       fields: Prisma.FightFieldRefs
@@ -644,302 +564,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.FightCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.FightCountAggregateOutputType> | number
-        }
-      }
-    }
-    FightStat: {
-      payload: Prisma.$FightStatPayload<ExtArgs>
-      fields: Prisma.FightStatFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.FightStatFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FightStatPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.FightStatFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FightStatPayload>
-        }
-        findFirst: {
-          args: Prisma.FightStatFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FightStatPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.FightStatFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FightStatPayload>
-        }
-        findMany: {
-          args: Prisma.FightStatFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FightStatPayload>[]
-        }
-        create: {
-          args: Prisma.FightStatCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FightStatPayload>
-        }
-        createMany: {
-          args: Prisma.FightStatCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.FightStatCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FightStatPayload>[]
-        }
-        delete: {
-          args: Prisma.FightStatDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FightStatPayload>
-        }
-        update: {
-          args: Prisma.FightStatUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FightStatPayload>
-        }
-        deleteMany: {
-          args: Prisma.FightStatDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.FightStatUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.FightStatUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FightStatPayload>[]
-        }
-        upsert: {
-          args: Prisma.FightStatUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FightStatPayload>
-        }
-        aggregate: {
-          args: Prisma.FightStatAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateFightStat>
-        }
-        groupBy: {
-          args: Prisma.FightStatGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.FightStatGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.FightStatCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.FightStatCountAggregateOutputType> | number
-        }
-      }
-    }
-    Influence: {
-      payload: Prisma.$InfluencePayload<ExtArgs>
-      fields: Prisma.InfluenceFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.InfluenceFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$InfluencePayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.InfluenceFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$InfluencePayload>
-        }
-        findFirst: {
-          args: Prisma.InfluenceFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$InfluencePayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.InfluenceFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$InfluencePayload>
-        }
-        findMany: {
-          args: Prisma.InfluenceFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$InfluencePayload>[]
-        }
-        create: {
-          args: Prisma.InfluenceCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$InfluencePayload>
-        }
-        createMany: {
-          args: Prisma.InfluenceCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.InfluenceCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$InfluencePayload>[]
-        }
-        delete: {
-          args: Prisma.InfluenceDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$InfluencePayload>
-        }
-        update: {
-          args: Prisma.InfluenceUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$InfluencePayload>
-        }
-        deleteMany: {
-          args: Prisma.InfluenceDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.InfluenceUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.InfluenceUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$InfluencePayload>[]
-        }
-        upsert: {
-          args: Prisma.InfluenceUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$InfluencePayload>
-        }
-        aggregate: {
-          args: Prisma.InfluenceAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateInfluence>
-        }
-        groupBy: {
-          args: Prisma.InfluenceGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.InfluenceGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.InfluenceCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.InfluenceCountAggregateOutputType> | number
-        }
-      }
-    }
-    FightSource: {
-      payload: Prisma.$FightSourcePayload<ExtArgs>
-      fields: Prisma.FightSourceFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.FightSourceFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FightSourcePayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.FightSourceFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FightSourcePayload>
-        }
-        findFirst: {
-          args: Prisma.FightSourceFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FightSourcePayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.FightSourceFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FightSourcePayload>
-        }
-        findMany: {
-          args: Prisma.FightSourceFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FightSourcePayload>[]
-        }
-        create: {
-          args: Prisma.FightSourceCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FightSourcePayload>
-        }
-        createMany: {
-          args: Prisma.FightSourceCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.FightSourceCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FightSourcePayload>[]
-        }
-        delete: {
-          args: Prisma.FightSourceDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FightSourcePayload>
-        }
-        update: {
-          args: Prisma.FightSourceUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FightSourcePayload>
-        }
-        deleteMany: {
-          args: Prisma.FightSourceDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.FightSourceUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.FightSourceUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FightSourcePayload>[]
-        }
-        upsert: {
-          args: Prisma.FightSourceUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FightSourcePayload>
-        }
-        aggregate: {
-          args: Prisma.FightSourceAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateFightSource>
-        }
-        groupBy: {
-          args: Prisma.FightSourceGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.FightSourceGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.FightSourceCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.FightSourceCountAggregateOutputType> | number
-        }
-      }
-    }
-    EventSource: {
-      payload: Prisma.$EventSourcePayload<ExtArgs>
-      fields: Prisma.EventSourceFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.EventSourceFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$EventSourcePayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.EventSourceFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$EventSourcePayload>
-        }
-        findFirst: {
-          args: Prisma.EventSourceFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$EventSourcePayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.EventSourceFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$EventSourcePayload>
-        }
-        findMany: {
-          args: Prisma.EventSourceFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$EventSourcePayload>[]
-        }
-        create: {
-          args: Prisma.EventSourceCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$EventSourcePayload>
-        }
-        createMany: {
-          args: Prisma.EventSourceCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.EventSourceCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$EventSourcePayload>[]
-        }
-        delete: {
-          args: Prisma.EventSourceDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$EventSourcePayload>
-        }
-        update: {
-          args: Prisma.EventSourceUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$EventSourcePayload>
-        }
-        deleteMany: {
-          args: Prisma.EventSourceDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.EventSourceUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.EventSourceUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$EventSourcePayload>[]
-        }
-        upsert: {
-          args: Prisma.EventSourceUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$EventSourcePayload>
-        }
-        aggregate: {
-          args: Prisma.EventSourceAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateEventSource>
-        }
-        groupBy: {
-          args: Prisma.EventSourceGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.EventSourceGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.EventSourceCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.EventSourceCountAggregateOutputType> | number
         }
       }
     }
@@ -1017,80 +641,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    AnalysisSource: {
-      payload: Prisma.$AnalysisSourcePayload<ExtArgs>
-      fields: Prisma.AnalysisSourceFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.AnalysisSourceFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnalysisSourcePayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.AnalysisSourceFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnalysisSourcePayload>
-        }
-        findFirst: {
-          args: Prisma.AnalysisSourceFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnalysisSourcePayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.AnalysisSourceFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnalysisSourcePayload>
-        }
-        findMany: {
-          args: Prisma.AnalysisSourceFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnalysisSourcePayload>[]
-        }
-        create: {
-          args: Prisma.AnalysisSourceCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnalysisSourcePayload>
-        }
-        createMany: {
-          args: Prisma.AnalysisSourceCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.AnalysisSourceCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnalysisSourcePayload>[]
-        }
-        delete: {
-          args: Prisma.AnalysisSourceDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnalysisSourcePayload>
-        }
-        update: {
-          args: Prisma.AnalysisSourceUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnalysisSourcePayload>
-        }
-        deleteMany: {
-          args: Prisma.AnalysisSourceDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.AnalysisSourceUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.AnalysisSourceUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnalysisSourcePayload>[]
-        }
-        upsert: {
-          args: Prisma.AnalysisSourceUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnalysisSourcePayload>
-        }
-        aggregate: {
-          args: Prisma.AnalysisSourceAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateAnalysisSource>
-        }
-        groupBy: {
-          args: Prisma.AnalysisSourceGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AnalysisSourceGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.AnalysisSourceCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AnalysisSourceCountAggregateOutputType> | number
-        }
-      }
-    }
   }
 } & {
   other: {
@@ -1132,12 +682,26 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 
 export const EventScalarFieldEnum = {
   id: 'id',
+  externalId: 'externalId',
+  slug: 'slug',
   name: 'name',
+  shortTitle: 'shortTitle',
+  organization: 'organization',
+  sport: 'sport',
   startAt: 'startAt',
-  endAt: 'endAt',
-  location: 'location',
-  publicationStatus: 'publicationStatus',
-  publishedAt: 'publishedAt',
+  mainCardAt: 'mainCardAt',
+  prelimsAt: 'prelimsAt',
+  earlyPrelimsAt: 'earlyPrelimsAt',
+  timezone: 'timezone',
+  status: 'status',
+  externalStatus: 'externalStatus',
+  venue: 'venue',
+  city: 'city',
+  region: 'region',
+  country: 'country',
+  isPpv: 'isPpv',
+  isTitleCard: 'isTitleCard',
+  externalData: 'externalData',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -1145,107 +709,46 @@ export const EventScalarFieldEnum = {
 export type EventScalarFieldEnum = (typeof EventScalarFieldEnum)[keyof typeof EventScalarFieldEnum]
 
 
-export const FighterScalarFieldEnum = {
-  id: 'id',
-  name: 'name',
-  nickname: 'nickname',
-  wins: 'wins',
-  losses: 'losses',
-  draws: 'draws',
-  koWins: 'koWins',
-  submissionWins: 'submissionWins',
-  decisionWins: 'decisionWins',
-  height: 'height',
-  reach: 'reach',
-  stance: 'stance',
-  dateOfBirth: 'dateOfBirth',
-  imageUrl: 'imageUrl',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type FighterScalarFieldEnum = (typeof FighterScalarFieldEnum)[keyof typeof FighterScalarFieldEnum]
-
-
 export const FightScalarFieldEnum = {
   id: 'id',
+  externalId: 'externalId',
   eventId: 'eventId',
-  fighterAId: 'fighterAId',
-  fighterBId: 'fighterBId',
-  cardType: 'cardType',
   cardOrder: 'cardOrder',
+  cardSection: 'cardSection',
+  weightClass: 'weightClass',
+  divisionSlug: 'divisionSlug',
+  scheduledRounds: 'scheduledRounds',
+  isTitleFight: 'isTitleFight',
+  isMainEvent: 'isMainEvent',
   status: 'status',
-  winnerId: 'winnerId',
+  externalStatus: 'externalStatus',
+  fighterAExternalId: 'fighterAExternalId',
+  fighterAName: 'fighterAName',
+  fighterAData: 'fighterAData',
+  fighterBExternalId: 'fighterBExternalId',
+  fighterBName: 'fighterBName',
+  fighterBData: 'fighterBData',
+  previousMatchups: 'previousMatchups',
+  winnerExternalId: 'winnerExternalId',
   method: 'method',
-  round: 'round',
+  methodNormalized: 'methodNormalized',
+  finishDetail: 'finishDetail',
+  finishPosition: 'finishPosition',
+  finishTarget: 'finishTarget',
+  resultRound: 'resultRound',
+  resultTime: 'resultTime',
+  resultTimeSeconds: 'resultTimeSeconds',
+  resultDetails: 'resultDetails',
+  referee: 'referee',
+  bonus: 'bonus',
+  resultData: 'resultData',
+  resultSyncedAt: 'resultSyncedAt',
+  externalData: 'externalData',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type FightScalarFieldEnum = (typeof FightScalarFieldEnum)[keyof typeof FightScalarFieldEnum]
-
-
-export const FightStatScalarFieldEnum = {
-  id: 'id',
-  fightId: 'fightId',
-  fighterId: 'fighterId',
-  significantStrikesLanded: 'significantStrikesLanded',
-  significantStrikesAttempted: 'significantStrikesAttempted',
-  totalStrikesLanded: 'totalStrikesLanded',
-  totalStrikesAttempted: 'totalStrikesAttempted',
-  takedownsLanded: 'takedownsLanded',
-  takedownsAttempted: 'takedownsAttempted',
-  submissionAttempts: 'submissionAttempts',
-  knockdowns: 'knockdowns',
-  reversals: 'reversals',
-  controlTimeSeconds: 'controlTimeSeconds',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type FightStatScalarFieldEnum = (typeof FightStatScalarFieldEnum)[keyof typeof FightStatScalarFieldEnum]
-
-
-export const InfluenceScalarFieldEnum = {
-  id: 'id',
-  fighterId: 'fighterId',
-  fightId: 'fightId',
-  type: 'type',
-  content: 'content',
-  source: 'source',
-  sourceUrl: 'sourceUrl',
-  active: 'active',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type InfluenceScalarFieldEnum = (typeof InfluenceScalarFieldEnum)[keyof typeof InfluenceScalarFieldEnum]
-
-
-export const FightSourceScalarFieldEnum = {
-  id: 'id',
-  fightId: 'fightId',
-  type: 'type',
-  title: 'title',
-  url: 'url',
-  content: 'content',
-  createdAt: 'createdAt'
-} as const
-
-export type FightSourceScalarFieldEnum = (typeof FightSourceScalarFieldEnum)[keyof typeof FightSourceScalarFieldEnum]
-
-
-export const EventSourceScalarFieldEnum = {
-  id: 'id',
-  eventId: 'eventId',
-  type: 'type',
-  title: 'title',
-  url: 'url',
-  content: 'content',
-  createdAt: 'createdAt'
-} as const
-
-export type EventSourceScalarFieldEnum = (typeof EventSourceScalarFieldEnum)[keyof typeof EventSourceScalarFieldEnum]
 
 
 export const AIAnalysisScalarFieldEnum = {
@@ -1256,25 +759,14 @@ export const AIAnalysisScalarFieldEnum = {
   predictedWinnerId: 'predictedWinnerId',
   predictedMethod: 'predictedMethod',
   reason: 'reason',
+  matchupSnapshot: 'matchupSnapshot',
+  sources: 'sources',
+  sourceVersion: 'sourceVersion',
   createdAt: 'createdAt',
-  expiresAt: 'expiresAt',
-  sourceVersion: 'sourceVersion'
+  expiresAt: 'expiresAt'
 } as const
 
 export type AIAnalysisScalarFieldEnum = (typeof AIAnalysisScalarFieldEnum)[keyof typeof AIAnalysisScalarFieldEnum]
-
-
-export const AnalysisSourceScalarFieldEnum = {
-  id: 'id',
-  analysisId: 'analysisId',
-  type: 'type',
-  title: 'title',
-  url: 'url',
-  content: 'content',
-  createdAt: 'createdAt'
-} as const
-
-export type AnalysisSourceScalarFieldEnum = (typeof AnalysisSourceScalarFieldEnum)[keyof typeof AnalysisSourceScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1285,12 +777,36 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
+
+
 export const QueryMode = {
   default: 'default',
   insensitive: 'insensitive'
 } as const
 
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
 
 export const NullsOrder = {
@@ -1336,6 +852,27 @@ export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaM
 
 
 /**
+ * Reference to a field of type 'Boolean'
+ */
+export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+/**
+ * Reference to a field of type 'Json'
+ */
+export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+/**
+ * Reference to a field of type 'QueryMode'
+ */
+export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+    
+
+
+/**
  * Reference to a field of type 'Int'
  */
 export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
@@ -1346,13 +883,6 @@ export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'In
  * Reference to a field of type 'Int[]'
  */
 export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
-    
-
-
-/**
- * Reference to a field of type 'Boolean'
- */
-export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
 
 
@@ -1521,14 +1051,8 @@ export interface PrismaClientOptionsWithAdapter extends PrismaClientBaseOptions 
 export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaClientOptionsWithAdapter
 export type GlobalOmitConfig = {
   event?: Prisma.EventOmit
-  fighter?: Prisma.FighterOmit
   fight?: Prisma.FightOmit
-  fightStat?: Prisma.FightStatOmit
-  influence?: Prisma.InfluenceOmit
-  fightSource?: Prisma.FightSourceOmit
-  eventSource?: Prisma.EventSourceOmit
   aIAnalysis?: Prisma.AIAnalysisOmit
-  analysisSource?: Prisma.AnalysisSourceOmit
 }
 
 /* Types for Logging */

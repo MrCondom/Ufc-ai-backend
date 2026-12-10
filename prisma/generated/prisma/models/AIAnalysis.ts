@@ -44,9 +44,9 @@ export type AIAnalysisMinAggregateOutputType = {
   predictedWinnerId: string | null
   predictedMethod: string | null
   reason: string | null
+  sourceVersion: string | null
   createdAt: Date | null
   expiresAt: Date | null
-  sourceVersion: string | null
 }
 
 export type AIAnalysisMaxAggregateOutputType = {
@@ -57,9 +57,9 @@ export type AIAnalysisMaxAggregateOutputType = {
   predictedWinnerId: string | null
   predictedMethod: string | null
   reason: string | null
+  sourceVersion: string | null
   createdAt: Date | null
   expiresAt: Date | null
-  sourceVersion: string | null
 }
 
 export type AIAnalysisCountAggregateOutputType = {
@@ -70,9 +70,11 @@ export type AIAnalysisCountAggregateOutputType = {
   predictedWinnerId: number
   predictedMethod: number
   reason: number
+  matchupSnapshot: number
+  sources: number
+  sourceVersion: number
   createdAt: number
   expiresAt: number
-  sourceVersion: number
   _all: number
 }
 
@@ -95,9 +97,9 @@ export type AIAnalysisMinAggregateInputType = {
   predictedWinnerId?: true
   predictedMethod?: true
   reason?: true
+  sourceVersion?: true
   createdAt?: true
   expiresAt?: true
-  sourceVersion?: true
 }
 
 export type AIAnalysisMaxAggregateInputType = {
@@ -108,9 +110,9 @@ export type AIAnalysisMaxAggregateInputType = {
   predictedWinnerId?: true
   predictedMethod?: true
   reason?: true
+  sourceVersion?: true
   createdAt?: true
   expiresAt?: true
-  sourceVersion?: true
 }
 
 export type AIAnalysisCountAggregateInputType = {
@@ -121,9 +123,11 @@ export type AIAnalysisCountAggregateInputType = {
   predictedWinnerId?: true
   predictedMethod?: true
   reason?: true
+  matchupSnapshot?: true
+  sources?: true
+  sourceVersion?: true
   createdAt?: true
   expiresAt?: true
-  sourceVersion?: true
   _all?: true
 }
 
@@ -219,11 +223,13 @@ export type AIAnalysisGroupByOutputType = {
   fighterAProbability: number
   fighterBProbability: number
   predictedWinnerId: string | null
-  predictedMethod: string | null
+  predictedMethod: string
   reason: string
+  matchupSnapshot: runtime.JsonValue
+  sources: runtime.JsonValue | null
+  sourceVersion: string
   createdAt: Date
   expiresAt: Date
-  sourceVersion: string | null
   _count: AIAnalysisCountAggregateOutputType | null
   _avg: AIAnalysisAvgAggregateOutputType | null
   _sum: AIAnalysisSumAggregateOutputType | null
@@ -255,13 +261,14 @@ export type AIAnalysisWhereInput = {
   fighterAProbability?: Prisma.FloatFilter<"AIAnalysis"> | number
   fighterBProbability?: Prisma.FloatFilter<"AIAnalysis"> | number
   predictedWinnerId?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
-  predictedMethod?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
+  predictedMethod?: Prisma.StringFilter<"AIAnalysis"> | string
   reason?: Prisma.StringFilter<"AIAnalysis"> | string
+  matchupSnapshot?: Prisma.JsonFilter<"AIAnalysis">
+  sources?: Prisma.JsonNullableFilter<"AIAnalysis">
+  sourceVersion?: Prisma.StringFilter<"AIAnalysis"> | string
   createdAt?: Prisma.DateTimeFilter<"AIAnalysis"> | Date | string
   expiresAt?: Prisma.DateTimeFilter<"AIAnalysis"> | Date | string
-  sourceVersion?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
   fight?: Prisma.XOR<Prisma.FightScalarRelationFilter, Prisma.FightWhereInput>
-  sources?: Prisma.AnalysisSourceListRelationFilter
 }
 
 export type AIAnalysisOrderByWithRelationInput = {
@@ -270,13 +277,14 @@ export type AIAnalysisOrderByWithRelationInput = {
   fighterAProbability?: Prisma.SortOrder
   fighterBProbability?: Prisma.SortOrder
   predictedWinnerId?: Prisma.SortOrderInput | Prisma.SortOrder
-  predictedMethod?: Prisma.SortOrderInput | Prisma.SortOrder
+  predictedMethod?: Prisma.SortOrder
   reason?: Prisma.SortOrder
+  matchupSnapshot?: Prisma.SortOrder
+  sources?: Prisma.SortOrderInput | Prisma.SortOrder
+  sourceVersion?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
-  sourceVersion?: Prisma.SortOrderInput | Prisma.SortOrder
   fight?: Prisma.FightOrderByWithRelationInput
-  sources?: Prisma.AnalysisSourceOrderByRelationAggregateInput
 }
 
 export type AIAnalysisWhereUniqueInput = Prisma.AtLeast<{
@@ -288,13 +296,14 @@ export type AIAnalysisWhereUniqueInput = Prisma.AtLeast<{
   fighterAProbability?: Prisma.FloatFilter<"AIAnalysis"> | number
   fighterBProbability?: Prisma.FloatFilter<"AIAnalysis"> | number
   predictedWinnerId?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
-  predictedMethod?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
+  predictedMethod?: Prisma.StringFilter<"AIAnalysis"> | string
   reason?: Prisma.StringFilter<"AIAnalysis"> | string
+  matchupSnapshot?: Prisma.JsonFilter<"AIAnalysis">
+  sources?: Prisma.JsonNullableFilter<"AIAnalysis">
+  sourceVersion?: Prisma.StringFilter<"AIAnalysis"> | string
   createdAt?: Prisma.DateTimeFilter<"AIAnalysis"> | Date | string
   expiresAt?: Prisma.DateTimeFilter<"AIAnalysis"> | Date | string
-  sourceVersion?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
   fight?: Prisma.XOR<Prisma.FightScalarRelationFilter, Prisma.FightWhereInput>
-  sources?: Prisma.AnalysisSourceListRelationFilter
 }, "id">
 
 export type AIAnalysisOrderByWithAggregationInput = {
@@ -303,11 +312,13 @@ export type AIAnalysisOrderByWithAggregationInput = {
   fighterAProbability?: Prisma.SortOrder
   fighterBProbability?: Prisma.SortOrder
   predictedWinnerId?: Prisma.SortOrderInput | Prisma.SortOrder
-  predictedMethod?: Prisma.SortOrderInput | Prisma.SortOrder
+  predictedMethod?: Prisma.SortOrder
   reason?: Prisma.SortOrder
+  matchupSnapshot?: Prisma.SortOrder
+  sources?: Prisma.SortOrderInput | Prisma.SortOrder
+  sourceVersion?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
-  sourceVersion?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.AIAnalysisCountOrderByAggregateInput
   _avg?: Prisma.AIAnalysisAvgOrderByAggregateInput
   _max?: Prisma.AIAnalysisMaxOrderByAggregateInput
@@ -324,11 +335,13 @@ export type AIAnalysisScalarWhereWithAggregatesInput = {
   fighterAProbability?: Prisma.FloatWithAggregatesFilter<"AIAnalysis"> | number
   fighterBProbability?: Prisma.FloatWithAggregatesFilter<"AIAnalysis"> | number
   predictedWinnerId?: Prisma.StringNullableWithAggregatesFilter<"AIAnalysis"> | string | null
-  predictedMethod?: Prisma.StringNullableWithAggregatesFilter<"AIAnalysis"> | string | null
+  predictedMethod?: Prisma.StringWithAggregatesFilter<"AIAnalysis"> | string
   reason?: Prisma.StringWithAggregatesFilter<"AIAnalysis"> | string
+  matchupSnapshot?: Prisma.JsonWithAggregatesFilter<"AIAnalysis">
+  sources?: Prisma.JsonNullableWithAggregatesFilter<"AIAnalysis">
+  sourceVersion?: Prisma.StringWithAggregatesFilter<"AIAnalysis"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"AIAnalysis"> | Date | string
   expiresAt?: Prisma.DateTimeWithAggregatesFilter<"AIAnalysis"> | Date | string
-  sourceVersion?: Prisma.StringNullableWithAggregatesFilter<"AIAnalysis"> | string | null
 }
 
 export type AIAnalysisCreateInput = {
@@ -336,13 +349,14 @@ export type AIAnalysisCreateInput = {
   fighterAProbability: number
   fighterBProbability: number
   predictedWinnerId?: string | null
-  predictedMethod?: string | null
+  predictedMethod: string
   reason: string
+  matchupSnapshot: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  sources?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  sourceVersion?: string
   createdAt?: Date | string
   expiresAt: Date | string
-  sourceVersion?: string | null
   fight: Prisma.FightCreateNestedOneWithoutAnalysesInput
-  sources?: Prisma.AnalysisSourceCreateNestedManyWithoutAnalysisInput
 }
 
 export type AIAnalysisUncheckedCreateInput = {
@@ -351,12 +365,13 @@ export type AIAnalysisUncheckedCreateInput = {
   fighterAProbability: number
   fighterBProbability: number
   predictedWinnerId?: string | null
-  predictedMethod?: string | null
+  predictedMethod: string
   reason: string
+  matchupSnapshot: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  sources?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  sourceVersion?: string
   createdAt?: Date | string
   expiresAt: Date | string
-  sourceVersion?: string | null
-  sources?: Prisma.AnalysisSourceUncheckedCreateNestedManyWithoutAnalysisInput
 }
 
 export type AIAnalysisUpdateInput = {
@@ -364,13 +379,14 @@ export type AIAnalysisUpdateInput = {
   fighterAProbability?: Prisma.FloatFieldUpdateOperationsInput | number
   fighterBProbability?: Prisma.FloatFieldUpdateOperationsInput | number
   predictedWinnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  predictedMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  predictedMethod?: Prisma.StringFieldUpdateOperationsInput | string
   reason?: Prisma.StringFieldUpdateOperationsInput | string
+  matchupSnapshot?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  sources?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  sourceVersion?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  sourceVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fight?: Prisma.FightUpdateOneRequiredWithoutAnalysesNestedInput
-  sources?: Prisma.AnalysisSourceUpdateManyWithoutAnalysisNestedInput
 }
 
 export type AIAnalysisUncheckedUpdateInput = {
@@ -379,12 +395,13 @@ export type AIAnalysisUncheckedUpdateInput = {
   fighterAProbability?: Prisma.FloatFieldUpdateOperationsInput | number
   fighterBProbability?: Prisma.FloatFieldUpdateOperationsInput | number
   predictedWinnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  predictedMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  predictedMethod?: Prisma.StringFieldUpdateOperationsInput | string
   reason?: Prisma.StringFieldUpdateOperationsInput | string
+  matchupSnapshot?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  sources?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  sourceVersion?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  sourceVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sources?: Prisma.AnalysisSourceUncheckedUpdateManyWithoutAnalysisNestedInput
 }
 
 export type AIAnalysisCreateManyInput = {
@@ -393,11 +410,13 @@ export type AIAnalysisCreateManyInput = {
   fighterAProbability: number
   fighterBProbability: number
   predictedWinnerId?: string | null
-  predictedMethod?: string | null
+  predictedMethod: string
   reason: string
+  matchupSnapshot: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  sources?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  sourceVersion?: string
   createdAt?: Date | string
   expiresAt: Date | string
-  sourceVersion?: string | null
 }
 
 export type AIAnalysisUpdateManyMutationInput = {
@@ -405,11 +424,13 @@ export type AIAnalysisUpdateManyMutationInput = {
   fighterAProbability?: Prisma.FloatFieldUpdateOperationsInput | number
   fighterBProbability?: Prisma.FloatFieldUpdateOperationsInput | number
   predictedWinnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  predictedMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  predictedMethod?: Prisma.StringFieldUpdateOperationsInput | string
   reason?: Prisma.StringFieldUpdateOperationsInput | string
+  matchupSnapshot?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  sources?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  sourceVersion?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  sourceVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type AIAnalysisUncheckedUpdateManyInput = {
@@ -418,11 +439,13 @@ export type AIAnalysisUncheckedUpdateManyInput = {
   fighterAProbability?: Prisma.FloatFieldUpdateOperationsInput | number
   fighterBProbability?: Prisma.FloatFieldUpdateOperationsInput | number
   predictedWinnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  predictedMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  predictedMethod?: Prisma.StringFieldUpdateOperationsInput | string
   reason?: Prisma.StringFieldUpdateOperationsInput | string
+  matchupSnapshot?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  sources?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  sourceVersion?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  sourceVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type AIAnalysisListRelationFilter = {
@@ -443,9 +466,11 @@ export type AIAnalysisCountOrderByAggregateInput = {
   predictedWinnerId?: Prisma.SortOrder
   predictedMethod?: Prisma.SortOrder
   reason?: Prisma.SortOrder
+  matchupSnapshot?: Prisma.SortOrder
+  sources?: Prisma.SortOrder
+  sourceVersion?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
-  sourceVersion?: Prisma.SortOrder
 }
 
 export type AIAnalysisAvgOrderByAggregateInput = {
@@ -461,9 +486,9 @@ export type AIAnalysisMaxOrderByAggregateInput = {
   predictedWinnerId?: Prisma.SortOrder
   predictedMethod?: Prisma.SortOrder
   reason?: Prisma.SortOrder
+  sourceVersion?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
-  sourceVersion?: Prisma.SortOrder
 }
 
 export type AIAnalysisMinOrderByAggregateInput = {
@@ -474,19 +499,14 @@ export type AIAnalysisMinOrderByAggregateInput = {
   predictedWinnerId?: Prisma.SortOrder
   predictedMethod?: Prisma.SortOrder
   reason?: Prisma.SortOrder
+  sourceVersion?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
-  sourceVersion?: Prisma.SortOrder
 }
 
 export type AIAnalysisSumOrderByAggregateInput = {
   fighterAProbability?: Prisma.SortOrder
   fighterBProbability?: Prisma.SortOrder
-}
-
-export type AIAnalysisScalarRelationFilter = {
-  is?: Prisma.AIAnalysisWhereInput
-  isNot?: Prisma.AIAnalysisWhereInput
 }
 
 export type AIAnalysisCreateNestedManyWithoutFightInput = {
@@ -539,31 +559,18 @@ export type FloatFieldUpdateOperationsInput = {
   divide?: number
 }
 
-export type AIAnalysisCreateNestedOneWithoutSourcesInput = {
-  create?: Prisma.XOR<Prisma.AIAnalysisCreateWithoutSourcesInput, Prisma.AIAnalysisUncheckedCreateWithoutSourcesInput>
-  connectOrCreate?: Prisma.AIAnalysisCreateOrConnectWithoutSourcesInput
-  connect?: Prisma.AIAnalysisWhereUniqueInput
-}
-
-export type AIAnalysisUpdateOneRequiredWithoutSourcesNestedInput = {
-  create?: Prisma.XOR<Prisma.AIAnalysisCreateWithoutSourcesInput, Prisma.AIAnalysisUncheckedCreateWithoutSourcesInput>
-  connectOrCreate?: Prisma.AIAnalysisCreateOrConnectWithoutSourcesInput
-  upsert?: Prisma.AIAnalysisUpsertWithoutSourcesInput
-  connect?: Prisma.AIAnalysisWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.AIAnalysisUpdateToOneWithWhereWithoutSourcesInput, Prisma.AIAnalysisUpdateWithoutSourcesInput>, Prisma.AIAnalysisUncheckedUpdateWithoutSourcesInput>
-}
-
 export type AIAnalysisCreateWithoutFightInput = {
   id?: string
   fighterAProbability: number
   fighterBProbability: number
   predictedWinnerId?: string | null
-  predictedMethod?: string | null
+  predictedMethod: string
   reason: string
+  matchupSnapshot: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  sources?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  sourceVersion?: string
   createdAt?: Date | string
   expiresAt: Date | string
-  sourceVersion?: string | null
-  sources?: Prisma.AnalysisSourceCreateNestedManyWithoutAnalysisInput
 }
 
 export type AIAnalysisUncheckedCreateWithoutFightInput = {
@@ -571,12 +578,13 @@ export type AIAnalysisUncheckedCreateWithoutFightInput = {
   fighterAProbability: number
   fighterBProbability: number
   predictedWinnerId?: string | null
-  predictedMethod?: string | null
+  predictedMethod: string
   reason: string
+  matchupSnapshot: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  sources?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  sourceVersion?: string
   createdAt?: Date | string
   expiresAt: Date | string
-  sourceVersion?: string | null
-  sources?: Prisma.AnalysisSourceUncheckedCreateNestedManyWithoutAnalysisInput
 }
 
 export type AIAnalysisCreateOrConnectWithoutFightInput = {
@@ -614,79 +622,13 @@ export type AIAnalysisScalarWhereInput = {
   fighterAProbability?: Prisma.FloatFilter<"AIAnalysis"> | number
   fighterBProbability?: Prisma.FloatFilter<"AIAnalysis"> | number
   predictedWinnerId?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
-  predictedMethod?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
+  predictedMethod?: Prisma.StringFilter<"AIAnalysis"> | string
   reason?: Prisma.StringFilter<"AIAnalysis"> | string
+  matchupSnapshot?: Prisma.JsonFilter<"AIAnalysis">
+  sources?: Prisma.JsonNullableFilter<"AIAnalysis">
+  sourceVersion?: Prisma.StringFilter<"AIAnalysis"> | string
   createdAt?: Prisma.DateTimeFilter<"AIAnalysis"> | Date | string
   expiresAt?: Prisma.DateTimeFilter<"AIAnalysis"> | Date | string
-  sourceVersion?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
-}
-
-export type AIAnalysisCreateWithoutSourcesInput = {
-  id?: string
-  fighterAProbability: number
-  fighterBProbability: number
-  predictedWinnerId?: string | null
-  predictedMethod?: string | null
-  reason: string
-  createdAt?: Date | string
-  expiresAt: Date | string
-  sourceVersion?: string | null
-  fight: Prisma.FightCreateNestedOneWithoutAnalysesInput
-}
-
-export type AIAnalysisUncheckedCreateWithoutSourcesInput = {
-  id?: string
-  fightId: string
-  fighterAProbability: number
-  fighterBProbability: number
-  predictedWinnerId?: string | null
-  predictedMethod?: string | null
-  reason: string
-  createdAt?: Date | string
-  expiresAt: Date | string
-  sourceVersion?: string | null
-}
-
-export type AIAnalysisCreateOrConnectWithoutSourcesInput = {
-  where: Prisma.AIAnalysisWhereUniqueInput
-  create: Prisma.XOR<Prisma.AIAnalysisCreateWithoutSourcesInput, Prisma.AIAnalysisUncheckedCreateWithoutSourcesInput>
-}
-
-export type AIAnalysisUpsertWithoutSourcesInput = {
-  update: Prisma.XOR<Prisma.AIAnalysisUpdateWithoutSourcesInput, Prisma.AIAnalysisUncheckedUpdateWithoutSourcesInput>
-  create: Prisma.XOR<Prisma.AIAnalysisCreateWithoutSourcesInput, Prisma.AIAnalysisUncheckedCreateWithoutSourcesInput>
-  where?: Prisma.AIAnalysisWhereInput
-}
-
-export type AIAnalysisUpdateToOneWithWhereWithoutSourcesInput = {
-  where?: Prisma.AIAnalysisWhereInput
-  data: Prisma.XOR<Prisma.AIAnalysisUpdateWithoutSourcesInput, Prisma.AIAnalysisUncheckedUpdateWithoutSourcesInput>
-}
-
-export type AIAnalysisUpdateWithoutSourcesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  fighterAProbability?: Prisma.FloatFieldUpdateOperationsInput | number
-  fighterBProbability?: Prisma.FloatFieldUpdateOperationsInput | number
-  predictedWinnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  predictedMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  reason?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  sourceVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  fight?: Prisma.FightUpdateOneRequiredWithoutAnalysesNestedInput
-}
-
-export type AIAnalysisUncheckedUpdateWithoutSourcesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  fightId?: Prisma.StringFieldUpdateOperationsInput | string
-  fighterAProbability?: Prisma.FloatFieldUpdateOperationsInput | number
-  fighterBProbability?: Prisma.FloatFieldUpdateOperationsInput | number
-  predictedWinnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  predictedMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  reason?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  sourceVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type AIAnalysisCreateManyFightInput = {
@@ -694,11 +636,13 @@ export type AIAnalysisCreateManyFightInput = {
   fighterAProbability: number
   fighterBProbability: number
   predictedWinnerId?: string | null
-  predictedMethod?: string | null
+  predictedMethod: string
   reason: string
+  matchupSnapshot: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  sources?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  sourceVersion?: string
   createdAt?: Date | string
   expiresAt: Date | string
-  sourceVersion?: string | null
 }
 
 export type AIAnalysisUpdateWithoutFightInput = {
@@ -706,12 +650,13 @@ export type AIAnalysisUpdateWithoutFightInput = {
   fighterAProbability?: Prisma.FloatFieldUpdateOperationsInput | number
   fighterBProbability?: Prisma.FloatFieldUpdateOperationsInput | number
   predictedWinnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  predictedMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  predictedMethod?: Prisma.StringFieldUpdateOperationsInput | string
   reason?: Prisma.StringFieldUpdateOperationsInput | string
+  matchupSnapshot?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  sources?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  sourceVersion?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  sourceVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sources?: Prisma.AnalysisSourceUpdateManyWithoutAnalysisNestedInput
 }
 
 export type AIAnalysisUncheckedUpdateWithoutFightInput = {
@@ -719,12 +664,13 @@ export type AIAnalysisUncheckedUpdateWithoutFightInput = {
   fighterAProbability?: Prisma.FloatFieldUpdateOperationsInput | number
   fighterBProbability?: Prisma.FloatFieldUpdateOperationsInput | number
   predictedWinnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  predictedMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  predictedMethod?: Prisma.StringFieldUpdateOperationsInput | string
   reason?: Prisma.StringFieldUpdateOperationsInput | string
+  matchupSnapshot?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  sources?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  sourceVersion?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  sourceVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sources?: Prisma.AnalysisSourceUncheckedUpdateManyWithoutAnalysisNestedInput
 }
 
 export type AIAnalysisUncheckedUpdateManyWithoutFightInput = {
@@ -732,42 +678,15 @@ export type AIAnalysisUncheckedUpdateManyWithoutFightInput = {
   fighterAProbability?: Prisma.FloatFieldUpdateOperationsInput | number
   fighterBProbability?: Prisma.FloatFieldUpdateOperationsInput | number
   predictedWinnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  predictedMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  predictedMethod?: Prisma.StringFieldUpdateOperationsInput | string
   reason?: Prisma.StringFieldUpdateOperationsInput | string
+  matchupSnapshot?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  sources?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  sourceVersion?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  sourceVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
-
-/**
- * Count Type AIAnalysisCountOutputType
- */
-
-export type AIAnalysisCountOutputType = {
-  sources: number
-}
-
-export type AIAnalysisCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  sources?: boolean | AIAnalysisCountOutputTypeCountSourcesArgs
-}
-
-/**
- * AIAnalysisCountOutputType without action
- */
-export type AIAnalysisCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the AIAnalysisCountOutputType
-   */
-  select?: Prisma.AIAnalysisCountOutputTypeSelect<ExtArgs> | null
-}
-
-/**
- * AIAnalysisCountOutputType without action
- */
-export type AIAnalysisCountOutputTypeCountSourcesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.AnalysisSourceWhereInput
-}
 
 
 export type AIAnalysisSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -778,12 +697,12 @@ export type AIAnalysisSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   predictedWinnerId?: boolean
   predictedMethod?: boolean
   reason?: boolean
+  matchupSnapshot?: boolean
+  sources?: boolean
+  sourceVersion?: boolean
   createdAt?: boolean
   expiresAt?: boolean
-  sourceVersion?: boolean
   fight?: boolean | Prisma.FightDefaultArgs<ExtArgs>
-  sources?: boolean | Prisma.AIAnalysis$sourcesArgs<ExtArgs>
-  _count?: boolean | Prisma.AIAnalysisCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["aIAnalysis"]>
 
 export type AIAnalysisSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -794,9 +713,11 @@ export type AIAnalysisSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   predictedWinnerId?: boolean
   predictedMethod?: boolean
   reason?: boolean
+  matchupSnapshot?: boolean
+  sources?: boolean
+  sourceVersion?: boolean
   createdAt?: boolean
   expiresAt?: boolean
-  sourceVersion?: boolean
   fight?: boolean | Prisma.FightDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["aIAnalysis"]>
 
@@ -808,9 +729,11 @@ export type AIAnalysisSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   predictedWinnerId?: boolean
   predictedMethod?: boolean
   reason?: boolean
+  matchupSnapshot?: boolean
+  sources?: boolean
+  sourceVersion?: boolean
   createdAt?: boolean
   expiresAt?: boolean
-  sourceVersion?: boolean
   fight?: boolean | Prisma.FightDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["aIAnalysis"]>
 
@@ -822,16 +745,16 @@ export type AIAnalysisSelectScalar = {
   predictedWinnerId?: boolean
   predictedMethod?: boolean
   reason?: boolean
+  matchupSnapshot?: boolean
+  sources?: boolean
+  sourceVersion?: boolean
   createdAt?: boolean
   expiresAt?: boolean
-  sourceVersion?: boolean
 }
 
-export type AIAnalysisOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "fightId" | "fighterAProbability" | "fighterBProbability" | "predictedWinnerId" | "predictedMethod" | "reason" | "createdAt" | "expiresAt" | "sourceVersion", ExtArgs["result"]["aIAnalysis"]>
+export type AIAnalysisOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "fightId" | "fighterAProbability" | "fighterBProbability" | "predictedWinnerId" | "predictedMethod" | "reason" | "matchupSnapshot" | "sources" | "sourceVersion" | "createdAt" | "expiresAt", ExtArgs["result"]["aIAnalysis"]>
 export type AIAnalysisInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   fight?: boolean | Prisma.FightDefaultArgs<ExtArgs>
-  sources?: boolean | Prisma.AIAnalysis$sourcesArgs<ExtArgs>
-  _count?: boolean | Prisma.AIAnalysisCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type AIAnalysisIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   fight?: boolean | Prisma.FightDefaultArgs<ExtArgs>
@@ -844,7 +767,6 @@ export type $AIAnalysisPayload<ExtArgs extends runtime.Types.Extensions.Internal
   name: "AIAnalysis"
   objects: {
     fight: Prisma.$FightPayload<ExtArgs>
-    sources: Prisma.$AnalysisSourcePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -852,11 +774,13 @@ export type $AIAnalysisPayload<ExtArgs extends runtime.Types.Extensions.Internal
     fighterAProbability: number
     fighterBProbability: number
     predictedWinnerId: string | null
-    predictedMethod: string | null
+    predictedMethod: string
     reason: string
+    matchupSnapshot: runtime.JsonValue
+    sources: runtime.JsonValue | null
+    sourceVersion: string
     createdAt: Date
     expiresAt: Date
-    sourceVersion: string | null
   }, ExtArgs["result"]["aIAnalysis"]>
   composites: {}
 }
@@ -1252,7 +1176,6 @@ readonly fields: AIAnalysisFieldRefs;
 export interface Prisma__AIAnalysisClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   fight<T extends Prisma.FightDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FightDefaultArgs<ExtArgs>>): Prisma.Prisma__FightClient<runtime.Types.Result.GetResult<Prisma.$FightPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  sources<T extends Prisma.AIAnalysis$sourcesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AIAnalysis$sourcesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AnalysisSourcePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1289,9 +1212,11 @@ export interface AIAnalysisFieldRefs {
   readonly predictedWinnerId: Prisma.FieldRef<"AIAnalysis", 'String'>
   readonly predictedMethod: Prisma.FieldRef<"AIAnalysis", 'String'>
   readonly reason: Prisma.FieldRef<"AIAnalysis", 'String'>
+  readonly matchupSnapshot: Prisma.FieldRef<"AIAnalysis", 'Json'>
+  readonly sources: Prisma.FieldRef<"AIAnalysis", 'Json'>
+  readonly sourceVersion: Prisma.FieldRef<"AIAnalysis", 'String'>
   readonly createdAt: Prisma.FieldRef<"AIAnalysis", 'DateTime'>
   readonly expiresAt: Prisma.FieldRef<"AIAnalysis", 'DateTime'>
-  readonly sourceVersion: Prisma.FieldRef<"AIAnalysis", 'String'>
 }
     
 
@@ -1690,30 +1615,6 @@ export type AIAnalysisDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * Limit how many AIAnalyses to delete.
    */
   limit?: number
-}
-
-/**
- * AIAnalysis.sources
- */
-export type AIAnalysis$sourcesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the AnalysisSource
-   */
-  select?: Prisma.AnalysisSourceSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the AnalysisSource
-   */
-  omit?: Prisma.AnalysisSourceOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.AnalysisSourceInclude<ExtArgs> | null
-  where?: Prisma.AnalysisSourceWhereInput
-  orderBy?: Prisma.AnalysisSourceOrderByWithRelationInput | Prisma.AnalysisSourceOrderByWithRelationInput[]
-  cursor?: Prisma.AnalysisSourceWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.AnalysisSourceScalarFieldEnum | Prisma.AnalysisSourceScalarFieldEnum[]
 }
 
 /**

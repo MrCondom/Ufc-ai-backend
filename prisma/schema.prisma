@@ -8,215 +8,123 @@ datasource db {
 }
 
 model Event {
-  id        String   @id @default(cuid())
-  name      String
+  id             String    @id @default(cuid())
+  externalId     String    @unique
+  slug           String    @unique
+  name           String
+  shortTitle     String?
+  organization   String    @default("UFC")
+  sport          String    @default("mma")
+  startAt        DateTime?
+  mainCardAt     DateTime?
+  prelimsAt      DateTime?
+  earlyPrelimsAt DateTime?
+  timezone       String?
+  status         String    @default("UPCOMING")
+  externalStatus String?
+  venue          String?
+  city           String?
+  region         String?
+  country        String?
+  isPpv          Boolean   @default(false)
+  isTitleCard    Boolean   @default(false)
 
-  startAt   DateTime
-  endAt     DateTime?
-  location  String?
+  // Complete original UFCalendar event response.
+  externalData Json?
 
-  // DRAFT, PUBLISHED, CANCELLED
-  publicationStatus String @default("DRAFT")
-
-  publishedAt DateTime?
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  fights  Fight[]
-  sources EventSource[]
-}
-
-model Fighter {
-  id String @id @default(cuid())
-
-  name     String @unique
-  nickname String?
-
-  wins   Int @default(0)
-  losses Int @default(0)
-  draws  Int @default(0)
-
-  koWins         Int @default(0)
-  submissionWins Int @default(0)
-  decisionWins   Int @default(0)
-
-  height       String?
-  reach        String?
-  stance       String?
-  dateOfBirth  DateTime?
-  imageUrl     String?
-
-  fightStats FightStat[]
-
-  fightsAsFighterA Fight[] @relation("FighterA")
-  fightsAsFighterB Fight[] @relation("FighterB")
-
-  influences Influence[]
+  fights Fight[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  @@index([startAt])
+  @@index([status])
 }
 
 model Fight {
-  id String @id @default(cuid())
+  id         String @id @default(cuid())
+  externalId String @unique
+  eventId    String
 
-  eventId String
-  event   Event  @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  event Event @relation(fields: [eventId], references: [id], onDelete: Restrict)
 
-  fighterAId String
-  fighterA   Fighter @relation("FighterA", fields: [fighterAId], references: [id])
+  cardOrder       Int?
+  cardSection     String?
+  weightClass     String?
+  divisionSlug    String?
+  scheduledRounds Int?
+  isTitleFight    Boolean @default(false)
+  isMainEvent     Boolean @default(false)
 
-  fighterBId String
-  fighterB   Fighter @relation("FighterB", fields: [fighterBId], references: [id])
+  status         String  @default("UPCOMING")
+  externalStatus String?
 
-  // MAIN_CARD, PRELIMS, EARLY_PRELIMS
-  cardType String @default("MAIN_CARD")
+  // UFCalendar fighter IDs and complete profile snapshots.
+  fighterAExternalId String
+  fighterAName       String
+  fighterAData       Json
 
-  // Determines order on the card.
-  // 1 = first fight, higher numbers = later fights.
-  cardOrder Int @default(1)
+  fighterBExternalId String
+  fighterBName       String
+  fighterBData       Json
 
-  // UPCOMING, COMPLETED, CANCELLED
-  status String @default("UPCOMING")
+  // Preserve previous opponents if UFCalendar changes a matchup.
+  previousMatchups Json?
 
-  winnerId String?
-  method   String?
-  round    Int?
+  // Official result information from UFCalendar.
+  winnerExternalId  String?
+  method            String?
+  methodNormalized  String?
+  finishDetail      String?
+  finishPosition    String?
+  finishTarget      String?
+  resultRound       Int?
+  resultTime        String?
+  resultTimeSeconds Int?
+  resultDetails     String?
+  referee           String?
+  bonus             String?
+  resultData        Json?
+  resultSyncedAt    DateTime?
+
+  // Complete original UFCalendar fight response.
+  externalData Json?
+
+  analyses AIAnalysis[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  stats      FightStat[]
-  influences Influence[]
-  sources    FightSource[]
-  analyses   AIAnalysis[]
-
-  @@unique([eventId, fighterAId, fighterBId])
   @@index([eventId, cardOrder])
-}
-
-model FightStat {
-  id String @id @default(cuid())
-
-  fightId String
-  fight   Fight @relation(fields: [fightId], references: [id], onDelete: Cascade)
-
-  fighterId String
-  fighter   Fighter @relation(fields: [fighterId], references: [id], onDelete: Cascade)
-
-  significantStrikesLanded    Int @default(0)
-  significantStrikesAttempted Int @default(0)
-
-  totalStrikesLanded    Int @default(0)
-  totalStrikesAttempted Int @default(0)
-
-  takedownsLanded    Int @default(0)
-  takedownsAttempted Int @default(0)
-
-  submissionAttempts Int @default(0)
-
-  knockdowns Int @default(0)
-  reversals  Int @default(0)
-
-  controlTimeSeconds Int @default(0)
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  @@unique([fightId, fighterId])
-  @@index([fighterId])
-}
-
-model Influence {
-  id String @id @default(cuid())
-
-  fighterId String
-  fighter   Fighter @relation(fields: [fighterId], references: [id], onDelete: Cascade)
-
-  fightId String?
-  fight   Fight? @relation(fields: [fightId], references: [id], onDelete: Cascade)
-
-  type    String @default("OTHER")
-  content String
-
-  source    String?
-  sourceUrl String?
-
-  active Boolean @default(true)
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-}
-
-model FightSource {
-  id String @id @default(cuid())
-
-  fightId String
-  fight   Fight @relation(fields: [fightId], references: [id], onDelete: Cascade)
-
-  type    String
-  title   String?
-  url     String?
-  content String?
-
-  createdAt DateTime @default(now())
-
-  @@index([fightId])
-}
-
-model EventSource {
-  id String @id @default(cuid())
-
-  eventId String
-  event   Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
-
-  type    String
-  title   String?
-  url     String?
-  content String?
-
-  createdAt DateTime @default(now())
-
-  @@index([eventId])
+  @@index([status])
+  @@index([fighterAExternalId])
+  @@index([fighterBExternalId])
 }
 
 model AIAnalysis {
-  id String @id @default(cuid())
-
+  id      String @id @default(cuid())
   fightId String
-  fight   Fight @relation(fields: [fightId], references: [id], onDelete: Cascade)
+
+  fight Fight @relation(fields: [fightId], references: [id], onDelete: Restrict)
 
   fighterAProbability Float
   fighterBProbability Float
 
   predictedWinnerId String?
-  predictedMethod   String?
+  predictedMethod   String
+  reason            String
 
-  reason String
+  // Preserve the exact matchup used for this prediction.
+  matchupSnapshot Json
+
+  // Preserve any research/source information used by the AI.
+  sources Json?
+
+  sourceVersion String @default("openai-v1")
 
   createdAt DateTime @default(now())
   expiresAt DateTime
 
-  sourceVersion String?
-
-  sources AnalysisSource[]
-
+  @@index([fightId, createdAt])
   @@index([fightId, expiresAt])
-}
-
-model AnalysisSource {
-  id String @id @default(cuid())
-
-  analysisId String
-  analysis   AIAnalysis @relation(fields: [analysisId], references: [id], onDelete: Cascade)
-
-  type    String
-  title   String?
-  url     String?
-  content String?
-
-  createdAt DateTime @default(now())
-
-  @@index([analysisId])
 }

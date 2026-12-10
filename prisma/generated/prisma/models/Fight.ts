@@ -28,55 +28,121 @@ export type AggregateFight = {
 
 export type FightAvgAggregateOutputType = {
   cardOrder: number | null
-  round: number | null
+  scheduledRounds: number | null
+  resultRound: number | null
+  resultTimeSeconds: number | null
 }
 
 export type FightSumAggregateOutputType = {
   cardOrder: number | null
-  round: number | null
+  scheduledRounds: number | null
+  resultRound: number | null
+  resultTimeSeconds: number | null
 }
 
 export type FightMinAggregateOutputType = {
   id: string | null
+  externalId: string | null
   eventId: string | null
-  fighterAId: string | null
-  fighterBId: string | null
-  cardType: string | null
   cardOrder: number | null
+  cardSection: string | null
+  weightClass: string | null
+  divisionSlug: string | null
+  scheduledRounds: number | null
+  isTitleFight: boolean | null
+  isMainEvent: boolean | null
   status: string | null
-  winnerId: string | null
+  externalStatus: string | null
+  fighterAExternalId: string | null
+  fighterAName: string | null
+  fighterBExternalId: string | null
+  fighterBName: string | null
+  winnerExternalId: string | null
   method: string | null
-  round: number | null
+  methodNormalized: string | null
+  finishDetail: string | null
+  finishPosition: string | null
+  finishTarget: string | null
+  resultRound: number | null
+  resultTime: string | null
+  resultTimeSeconds: number | null
+  resultDetails: string | null
+  referee: string | null
+  bonus: string | null
+  resultSyncedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
 
 export type FightMaxAggregateOutputType = {
   id: string | null
+  externalId: string | null
   eventId: string | null
-  fighterAId: string | null
-  fighterBId: string | null
-  cardType: string | null
   cardOrder: number | null
+  cardSection: string | null
+  weightClass: string | null
+  divisionSlug: string | null
+  scheduledRounds: number | null
+  isTitleFight: boolean | null
+  isMainEvent: boolean | null
   status: string | null
-  winnerId: string | null
+  externalStatus: string | null
+  fighterAExternalId: string | null
+  fighterAName: string | null
+  fighterBExternalId: string | null
+  fighterBName: string | null
+  winnerExternalId: string | null
   method: string | null
-  round: number | null
+  methodNormalized: string | null
+  finishDetail: string | null
+  finishPosition: string | null
+  finishTarget: string | null
+  resultRound: number | null
+  resultTime: string | null
+  resultTimeSeconds: number | null
+  resultDetails: string | null
+  referee: string | null
+  bonus: string | null
+  resultSyncedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
 
 export type FightCountAggregateOutputType = {
   id: number
+  externalId: number
   eventId: number
-  fighterAId: number
-  fighterBId: number
-  cardType: number
   cardOrder: number
+  cardSection: number
+  weightClass: number
+  divisionSlug: number
+  scheduledRounds: number
+  isTitleFight: number
+  isMainEvent: number
   status: number
-  winnerId: number
+  externalStatus: number
+  fighterAExternalId: number
+  fighterAName: number
+  fighterAData: number
+  fighterBExternalId: number
+  fighterBName: number
+  fighterBData: number
+  previousMatchups: number
+  winnerExternalId: number
   method: number
-  round: number
+  methodNormalized: number
+  finishDetail: number
+  finishPosition: number
+  finishTarget: number
+  resultRound: number
+  resultTime: number
+  resultTimeSeconds: number
+  resultDetails: number
+  referee: number
+  bonus: number
+  resultData: number
+  resultSyncedAt: number
+  externalData: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -85,55 +151,121 @@ export type FightCountAggregateOutputType = {
 
 export type FightAvgAggregateInputType = {
   cardOrder?: true
-  round?: true
+  scheduledRounds?: true
+  resultRound?: true
+  resultTimeSeconds?: true
 }
 
 export type FightSumAggregateInputType = {
   cardOrder?: true
-  round?: true
+  scheduledRounds?: true
+  resultRound?: true
+  resultTimeSeconds?: true
 }
 
 export type FightMinAggregateInputType = {
   id?: true
+  externalId?: true
   eventId?: true
-  fighterAId?: true
-  fighterBId?: true
-  cardType?: true
   cardOrder?: true
+  cardSection?: true
+  weightClass?: true
+  divisionSlug?: true
+  scheduledRounds?: true
+  isTitleFight?: true
+  isMainEvent?: true
   status?: true
-  winnerId?: true
+  externalStatus?: true
+  fighterAExternalId?: true
+  fighterAName?: true
+  fighterBExternalId?: true
+  fighterBName?: true
+  winnerExternalId?: true
   method?: true
-  round?: true
+  methodNormalized?: true
+  finishDetail?: true
+  finishPosition?: true
+  finishTarget?: true
+  resultRound?: true
+  resultTime?: true
+  resultTimeSeconds?: true
+  resultDetails?: true
+  referee?: true
+  bonus?: true
+  resultSyncedAt?: true
   createdAt?: true
   updatedAt?: true
 }
 
 export type FightMaxAggregateInputType = {
   id?: true
+  externalId?: true
   eventId?: true
-  fighterAId?: true
-  fighterBId?: true
-  cardType?: true
   cardOrder?: true
+  cardSection?: true
+  weightClass?: true
+  divisionSlug?: true
+  scheduledRounds?: true
+  isTitleFight?: true
+  isMainEvent?: true
   status?: true
-  winnerId?: true
+  externalStatus?: true
+  fighterAExternalId?: true
+  fighterAName?: true
+  fighterBExternalId?: true
+  fighterBName?: true
+  winnerExternalId?: true
   method?: true
-  round?: true
+  methodNormalized?: true
+  finishDetail?: true
+  finishPosition?: true
+  finishTarget?: true
+  resultRound?: true
+  resultTime?: true
+  resultTimeSeconds?: true
+  resultDetails?: true
+  referee?: true
+  bonus?: true
+  resultSyncedAt?: true
   createdAt?: true
   updatedAt?: true
 }
 
 export type FightCountAggregateInputType = {
   id?: true
+  externalId?: true
   eventId?: true
-  fighterAId?: true
-  fighterBId?: true
-  cardType?: true
   cardOrder?: true
+  cardSection?: true
+  weightClass?: true
+  divisionSlug?: true
+  scheduledRounds?: true
+  isTitleFight?: true
+  isMainEvent?: true
   status?: true
-  winnerId?: true
+  externalStatus?: true
+  fighterAExternalId?: true
+  fighterAName?: true
+  fighterAData?: true
+  fighterBExternalId?: true
+  fighterBName?: true
+  fighterBData?: true
+  previousMatchups?: true
+  winnerExternalId?: true
   method?: true
-  round?: true
+  methodNormalized?: true
+  finishDetail?: true
+  finishPosition?: true
+  finishTarget?: true
+  resultRound?: true
+  resultTime?: true
+  resultTimeSeconds?: true
+  resultDetails?: true
+  referee?: true
+  bonus?: true
+  resultData?: true
+  resultSyncedAt?: true
+  externalData?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -227,15 +359,39 @@ export type FightGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
 
 export type FightGroupByOutputType = {
   id: string
+  externalId: string
   eventId: string
-  fighterAId: string
-  fighterBId: string
-  cardType: string
-  cardOrder: number
+  cardOrder: number | null
+  cardSection: string | null
+  weightClass: string | null
+  divisionSlug: string | null
+  scheduledRounds: number | null
+  isTitleFight: boolean
+  isMainEvent: boolean
   status: string
-  winnerId: string | null
+  externalStatus: string | null
+  fighterAExternalId: string
+  fighterAName: string
+  fighterAData: runtime.JsonValue
+  fighterBExternalId: string
+  fighterBName: string
+  fighterBData: runtime.JsonValue
+  previousMatchups: runtime.JsonValue | null
+  winnerExternalId: string | null
   method: string | null
-  round: number | null
+  methodNormalized: string | null
+  finishDetail: string | null
+  finishPosition: string | null
+  finishTarget: string | null
+  resultRound: number | null
+  resultTime: string | null
+  resultTimeSeconds: number | null
+  resultDetails: string | null
+  referee: string | null
+  bonus: string | null
+  resultData: runtime.JsonValue | null
+  resultSyncedAt: Date | null
+  externalData: runtime.JsonValue | null
   createdAt: Date
   updatedAt: Date
   _count: FightCountAggregateOutputType | null
@@ -265,85 +421,165 @@ export type FightWhereInput = {
   OR?: Prisma.FightWhereInput[]
   NOT?: Prisma.FightWhereInput | Prisma.FightWhereInput[]
   id?: Prisma.StringFilter<"Fight"> | string
+  externalId?: Prisma.StringFilter<"Fight"> | string
   eventId?: Prisma.StringFilter<"Fight"> | string
-  fighterAId?: Prisma.StringFilter<"Fight"> | string
-  fighterBId?: Prisma.StringFilter<"Fight"> | string
-  cardType?: Prisma.StringFilter<"Fight"> | string
-  cardOrder?: Prisma.IntFilter<"Fight"> | number
+  cardOrder?: Prisma.IntNullableFilter<"Fight"> | number | null
+  cardSection?: Prisma.StringNullableFilter<"Fight"> | string | null
+  weightClass?: Prisma.StringNullableFilter<"Fight"> | string | null
+  divisionSlug?: Prisma.StringNullableFilter<"Fight"> | string | null
+  scheduledRounds?: Prisma.IntNullableFilter<"Fight"> | number | null
+  isTitleFight?: Prisma.BoolFilter<"Fight"> | boolean
+  isMainEvent?: Prisma.BoolFilter<"Fight"> | boolean
   status?: Prisma.StringFilter<"Fight"> | string
-  winnerId?: Prisma.StringNullableFilter<"Fight"> | string | null
+  externalStatus?: Prisma.StringNullableFilter<"Fight"> | string | null
+  fighterAExternalId?: Prisma.StringFilter<"Fight"> | string
+  fighterAName?: Prisma.StringFilter<"Fight"> | string
+  fighterAData?: Prisma.JsonFilter<"Fight">
+  fighterBExternalId?: Prisma.StringFilter<"Fight"> | string
+  fighterBName?: Prisma.StringFilter<"Fight"> | string
+  fighterBData?: Prisma.JsonFilter<"Fight">
+  previousMatchups?: Prisma.JsonNullableFilter<"Fight">
+  winnerExternalId?: Prisma.StringNullableFilter<"Fight"> | string | null
   method?: Prisma.StringNullableFilter<"Fight"> | string | null
-  round?: Prisma.IntNullableFilter<"Fight"> | number | null
+  methodNormalized?: Prisma.StringNullableFilter<"Fight"> | string | null
+  finishDetail?: Prisma.StringNullableFilter<"Fight"> | string | null
+  finishPosition?: Prisma.StringNullableFilter<"Fight"> | string | null
+  finishTarget?: Prisma.StringNullableFilter<"Fight"> | string | null
+  resultRound?: Prisma.IntNullableFilter<"Fight"> | number | null
+  resultTime?: Prisma.StringNullableFilter<"Fight"> | string | null
+  resultTimeSeconds?: Prisma.IntNullableFilter<"Fight"> | number | null
+  resultDetails?: Prisma.StringNullableFilter<"Fight"> | string | null
+  referee?: Prisma.StringNullableFilter<"Fight"> | string | null
+  bonus?: Prisma.StringNullableFilter<"Fight"> | string | null
+  resultData?: Prisma.JsonNullableFilter<"Fight">
+  resultSyncedAt?: Prisma.DateTimeNullableFilter<"Fight"> | Date | string | null
+  externalData?: Prisma.JsonNullableFilter<"Fight">
   createdAt?: Prisma.DateTimeFilter<"Fight"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Fight"> | Date | string
   event?: Prisma.XOR<Prisma.EventScalarRelationFilter, Prisma.EventWhereInput>
-  fighterA?: Prisma.XOR<Prisma.FighterScalarRelationFilter, Prisma.FighterWhereInput>
-  fighterB?: Prisma.XOR<Prisma.FighterScalarRelationFilter, Prisma.FighterWhereInput>
-  stats?: Prisma.FightStatListRelationFilter
-  influences?: Prisma.InfluenceListRelationFilter
-  sources?: Prisma.FightSourceListRelationFilter
   analyses?: Prisma.AIAnalysisListRelationFilter
 }
 
 export type FightOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  externalId?: Prisma.SortOrder
   eventId?: Prisma.SortOrder
-  fighterAId?: Prisma.SortOrder
-  fighterBId?: Prisma.SortOrder
-  cardType?: Prisma.SortOrder
-  cardOrder?: Prisma.SortOrder
+  cardOrder?: Prisma.SortOrderInput | Prisma.SortOrder
+  cardSection?: Prisma.SortOrderInput | Prisma.SortOrder
+  weightClass?: Prisma.SortOrderInput | Prisma.SortOrder
+  divisionSlug?: Prisma.SortOrderInput | Prisma.SortOrder
+  scheduledRounds?: Prisma.SortOrderInput | Prisma.SortOrder
+  isTitleFight?: Prisma.SortOrder
+  isMainEvent?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  winnerId?: Prisma.SortOrderInput | Prisma.SortOrder
+  externalStatus?: Prisma.SortOrderInput | Prisma.SortOrder
+  fighterAExternalId?: Prisma.SortOrder
+  fighterAName?: Prisma.SortOrder
+  fighterAData?: Prisma.SortOrder
+  fighterBExternalId?: Prisma.SortOrder
+  fighterBName?: Prisma.SortOrder
+  fighterBData?: Prisma.SortOrder
+  previousMatchups?: Prisma.SortOrderInput | Prisma.SortOrder
+  winnerExternalId?: Prisma.SortOrderInput | Prisma.SortOrder
   method?: Prisma.SortOrderInput | Prisma.SortOrder
-  round?: Prisma.SortOrderInput | Prisma.SortOrder
+  methodNormalized?: Prisma.SortOrderInput | Prisma.SortOrder
+  finishDetail?: Prisma.SortOrderInput | Prisma.SortOrder
+  finishPosition?: Prisma.SortOrderInput | Prisma.SortOrder
+  finishTarget?: Prisma.SortOrderInput | Prisma.SortOrder
+  resultRound?: Prisma.SortOrderInput | Prisma.SortOrder
+  resultTime?: Prisma.SortOrderInput | Prisma.SortOrder
+  resultTimeSeconds?: Prisma.SortOrderInput | Prisma.SortOrder
+  resultDetails?: Prisma.SortOrderInput | Prisma.SortOrder
+  referee?: Prisma.SortOrderInput | Prisma.SortOrder
+  bonus?: Prisma.SortOrderInput | Prisma.SortOrder
+  resultData?: Prisma.SortOrderInput | Prisma.SortOrder
+  resultSyncedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  externalData?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   event?: Prisma.EventOrderByWithRelationInput
-  fighterA?: Prisma.FighterOrderByWithRelationInput
-  fighterB?: Prisma.FighterOrderByWithRelationInput
-  stats?: Prisma.FightStatOrderByRelationAggregateInput
-  influences?: Prisma.InfluenceOrderByRelationAggregateInput
-  sources?: Prisma.FightSourceOrderByRelationAggregateInput
   analyses?: Prisma.AIAnalysisOrderByRelationAggregateInput
 }
 
 export type FightWhereUniqueInput = Prisma.AtLeast<{
   id?: string
-  eventId_fighterAId_fighterBId?: Prisma.FightEventIdFighterAIdFighterBIdCompoundUniqueInput
+  externalId?: string
   AND?: Prisma.FightWhereInput | Prisma.FightWhereInput[]
   OR?: Prisma.FightWhereInput[]
   NOT?: Prisma.FightWhereInput | Prisma.FightWhereInput[]
   eventId?: Prisma.StringFilter<"Fight"> | string
-  fighterAId?: Prisma.StringFilter<"Fight"> | string
-  fighterBId?: Prisma.StringFilter<"Fight"> | string
-  cardType?: Prisma.StringFilter<"Fight"> | string
-  cardOrder?: Prisma.IntFilter<"Fight"> | number
+  cardOrder?: Prisma.IntNullableFilter<"Fight"> | number | null
+  cardSection?: Prisma.StringNullableFilter<"Fight"> | string | null
+  weightClass?: Prisma.StringNullableFilter<"Fight"> | string | null
+  divisionSlug?: Prisma.StringNullableFilter<"Fight"> | string | null
+  scheduledRounds?: Prisma.IntNullableFilter<"Fight"> | number | null
+  isTitleFight?: Prisma.BoolFilter<"Fight"> | boolean
+  isMainEvent?: Prisma.BoolFilter<"Fight"> | boolean
   status?: Prisma.StringFilter<"Fight"> | string
-  winnerId?: Prisma.StringNullableFilter<"Fight"> | string | null
+  externalStatus?: Prisma.StringNullableFilter<"Fight"> | string | null
+  fighterAExternalId?: Prisma.StringFilter<"Fight"> | string
+  fighterAName?: Prisma.StringFilter<"Fight"> | string
+  fighterAData?: Prisma.JsonFilter<"Fight">
+  fighterBExternalId?: Prisma.StringFilter<"Fight"> | string
+  fighterBName?: Prisma.StringFilter<"Fight"> | string
+  fighterBData?: Prisma.JsonFilter<"Fight">
+  previousMatchups?: Prisma.JsonNullableFilter<"Fight">
+  winnerExternalId?: Prisma.StringNullableFilter<"Fight"> | string | null
   method?: Prisma.StringNullableFilter<"Fight"> | string | null
-  round?: Prisma.IntNullableFilter<"Fight"> | number | null
+  methodNormalized?: Prisma.StringNullableFilter<"Fight"> | string | null
+  finishDetail?: Prisma.StringNullableFilter<"Fight"> | string | null
+  finishPosition?: Prisma.StringNullableFilter<"Fight"> | string | null
+  finishTarget?: Prisma.StringNullableFilter<"Fight"> | string | null
+  resultRound?: Prisma.IntNullableFilter<"Fight"> | number | null
+  resultTime?: Prisma.StringNullableFilter<"Fight"> | string | null
+  resultTimeSeconds?: Prisma.IntNullableFilter<"Fight"> | number | null
+  resultDetails?: Prisma.StringNullableFilter<"Fight"> | string | null
+  referee?: Prisma.StringNullableFilter<"Fight"> | string | null
+  bonus?: Prisma.StringNullableFilter<"Fight"> | string | null
+  resultData?: Prisma.JsonNullableFilter<"Fight">
+  resultSyncedAt?: Prisma.DateTimeNullableFilter<"Fight"> | Date | string | null
+  externalData?: Prisma.JsonNullableFilter<"Fight">
   createdAt?: Prisma.DateTimeFilter<"Fight"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Fight"> | Date | string
   event?: Prisma.XOR<Prisma.EventScalarRelationFilter, Prisma.EventWhereInput>
-  fighterA?: Prisma.XOR<Prisma.FighterScalarRelationFilter, Prisma.FighterWhereInput>
-  fighterB?: Prisma.XOR<Prisma.FighterScalarRelationFilter, Prisma.FighterWhereInput>
-  stats?: Prisma.FightStatListRelationFilter
-  influences?: Prisma.InfluenceListRelationFilter
-  sources?: Prisma.FightSourceListRelationFilter
   analyses?: Prisma.AIAnalysisListRelationFilter
-}, "id" | "eventId_fighterAId_fighterBId">
+}, "id" | "externalId">
 
 export type FightOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  externalId?: Prisma.SortOrder
   eventId?: Prisma.SortOrder
-  fighterAId?: Prisma.SortOrder
-  fighterBId?: Prisma.SortOrder
-  cardType?: Prisma.SortOrder
-  cardOrder?: Prisma.SortOrder
+  cardOrder?: Prisma.SortOrderInput | Prisma.SortOrder
+  cardSection?: Prisma.SortOrderInput | Prisma.SortOrder
+  weightClass?: Prisma.SortOrderInput | Prisma.SortOrder
+  divisionSlug?: Prisma.SortOrderInput | Prisma.SortOrder
+  scheduledRounds?: Prisma.SortOrderInput | Prisma.SortOrder
+  isTitleFight?: Prisma.SortOrder
+  isMainEvent?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  winnerId?: Prisma.SortOrderInput | Prisma.SortOrder
+  externalStatus?: Prisma.SortOrderInput | Prisma.SortOrder
+  fighterAExternalId?: Prisma.SortOrder
+  fighterAName?: Prisma.SortOrder
+  fighterAData?: Prisma.SortOrder
+  fighterBExternalId?: Prisma.SortOrder
+  fighterBName?: Prisma.SortOrder
+  fighterBData?: Prisma.SortOrder
+  previousMatchups?: Prisma.SortOrderInput | Prisma.SortOrder
+  winnerExternalId?: Prisma.SortOrderInput | Prisma.SortOrder
   method?: Prisma.SortOrderInput | Prisma.SortOrder
-  round?: Prisma.SortOrderInput | Prisma.SortOrder
+  methodNormalized?: Prisma.SortOrderInput | Prisma.SortOrder
+  finishDetail?: Prisma.SortOrderInput | Prisma.SortOrder
+  finishPosition?: Prisma.SortOrderInput | Prisma.SortOrder
+  finishTarget?: Prisma.SortOrderInput | Prisma.SortOrder
+  resultRound?: Prisma.SortOrderInput | Prisma.SortOrder
+  resultTime?: Prisma.SortOrderInput | Prisma.SortOrder
+  resultTimeSeconds?: Prisma.SortOrderInput | Prisma.SortOrder
+  resultDetails?: Prisma.SortOrderInput | Prisma.SortOrder
+  referee?: Prisma.SortOrderInput | Prisma.SortOrder
+  bonus?: Prisma.SortOrderInput | Prisma.SortOrder
+  resultData?: Prisma.SortOrderInput | Prisma.SortOrder
+  resultSyncedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  externalData?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.FightCountOrderByAggregateInput
@@ -358,133 +594,315 @@ export type FightScalarWhereWithAggregatesInput = {
   OR?: Prisma.FightScalarWhereWithAggregatesInput[]
   NOT?: Prisma.FightScalarWhereWithAggregatesInput | Prisma.FightScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Fight"> | string
+  externalId?: Prisma.StringWithAggregatesFilter<"Fight"> | string
   eventId?: Prisma.StringWithAggregatesFilter<"Fight"> | string
-  fighterAId?: Prisma.StringWithAggregatesFilter<"Fight"> | string
-  fighterBId?: Prisma.StringWithAggregatesFilter<"Fight"> | string
-  cardType?: Prisma.StringWithAggregatesFilter<"Fight"> | string
-  cardOrder?: Prisma.IntWithAggregatesFilter<"Fight"> | number
+  cardOrder?: Prisma.IntNullableWithAggregatesFilter<"Fight"> | number | null
+  cardSection?: Prisma.StringNullableWithAggregatesFilter<"Fight"> | string | null
+  weightClass?: Prisma.StringNullableWithAggregatesFilter<"Fight"> | string | null
+  divisionSlug?: Prisma.StringNullableWithAggregatesFilter<"Fight"> | string | null
+  scheduledRounds?: Prisma.IntNullableWithAggregatesFilter<"Fight"> | number | null
+  isTitleFight?: Prisma.BoolWithAggregatesFilter<"Fight"> | boolean
+  isMainEvent?: Prisma.BoolWithAggregatesFilter<"Fight"> | boolean
   status?: Prisma.StringWithAggregatesFilter<"Fight"> | string
-  winnerId?: Prisma.StringNullableWithAggregatesFilter<"Fight"> | string | null
+  externalStatus?: Prisma.StringNullableWithAggregatesFilter<"Fight"> | string | null
+  fighterAExternalId?: Prisma.StringWithAggregatesFilter<"Fight"> | string
+  fighterAName?: Prisma.StringWithAggregatesFilter<"Fight"> | string
+  fighterAData?: Prisma.JsonWithAggregatesFilter<"Fight">
+  fighterBExternalId?: Prisma.StringWithAggregatesFilter<"Fight"> | string
+  fighterBName?: Prisma.StringWithAggregatesFilter<"Fight"> | string
+  fighterBData?: Prisma.JsonWithAggregatesFilter<"Fight">
+  previousMatchups?: Prisma.JsonNullableWithAggregatesFilter<"Fight">
+  winnerExternalId?: Prisma.StringNullableWithAggregatesFilter<"Fight"> | string | null
   method?: Prisma.StringNullableWithAggregatesFilter<"Fight"> | string | null
-  round?: Prisma.IntNullableWithAggregatesFilter<"Fight"> | number | null
+  methodNormalized?: Prisma.StringNullableWithAggregatesFilter<"Fight"> | string | null
+  finishDetail?: Prisma.StringNullableWithAggregatesFilter<"Fight"> | string | null
+  finishPosition?: Prisma.StringNullableWithAggregatesFilter<"Fight"> | string | null
+  finishTarget?: Prisma.StringNullableWithAggregatesFilter<"Fight"> | string | null
+  resultRound?: Prisma.IntNullableWithAggregatesFilter<"Fight"> | number | null
+  resultTime?: Prisma.StringNullableWithAggregatesFilter<"Fight"> | string | null
+  resultTimeSeconds?: Prisma.IntNullableWithAggregatesFilter<"Fight"> | number | null
+  resultDetails?: Prisma.StringNullableWithAggregatesFilter<"Fight"> | string | null
+  referee?: Prisma.StringNullableWithAggregatesFilter<"Fight"> | string | null
+  bonus?: Prisma.StringNullableWithAggregatesFilter<"Fight"> | string | null
+  resultData?: Prisma.JsonNullableWithAggregatesFilter<"Fight">
+  resultSyncedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Fight"> | Date | string | null
+  externalData?: Prisma.JsonNullableWithAggregatesFilter<"Fight">
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Fight"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Fight"> | Date | string
 }
 
 export type FightCreateInput = {
   id?: string
-  cardType?: string
-  cardOrder?: number
+  externalId: string
+  cardOrder?: number | null
+  cardSection?: string | null
+  weightClass?: string | null
+  divisionSlug?: string | null
+  scheduledRounds?: number | null
+  isTitleFight?: boolean
+  isMainEvent?: boolean
   status?: string
-  winnerId?: string | null
+  externalStatus?: string | null
+  fighterAExternalId: string
+  fighterAName: string
+  fighterAData: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  fighterBExternalId: string
+  fighterBName: string
+  fighterBData: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  previousMatchups?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  winnerExternalId?: string | null
   method?: string | null
-  round?: number | null
+  methodNormalized?: string | null
+  finishDetail?: string | null
+  finishPosition?: string | null
+  finishTarget?: string | null
+  resultRound?: number | null
+  resultTime?: string | null
+  resultTimeSeconds?: number | null
+  resultDetails?: string | null
+  referee?: string | null
+  bonus?: string | null
+  resultData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  resultSyncedAt?: Date | string | null
+  externalData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   event: Prisma.EventCreateNestedOneWithoutFightsInput
-  fighterA: Prisma.FighterCreateNestedOneWithoutFightsAsFighterAInput
-  fighterB: Prisma.FighterCreateNestedOneWithoutFightsAsFighterBInput
-  stats?: Prisma.FightStatCreateNestedManyWithoutFightInput
-  influences?: Prisma.InfluenceCreateNestedManyWithoutFightInput
-  sources?: Prisma.FightSourceCreateNestedManyWithoutFightInput
   analyses?: Prisma.AIAnalysisCreateNestedManyWithoutFightInput
 }
 
 export type FightUncheckedCreateInput = {
   id?: string
+  externalId: string
   eventId: string
-  fighterAId: string
-  fighterBId: string
-  cardType?: string
-  cardOrder?: number
+  cardOrder?: number | null
+  cardSection?: string | null
+  weightClass?: string | null
+  divisionSlug?: string | null
+  scheduledRounds?: number | null
+  isTitleFight?: boolean
+  isMainEvent?: boolean
   status?: string
-  winnerId?: string | null
+  externalStatus?: string | null
+  fighterAExternalId: string
+  fighterAName: string
+  fighterAData: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  fighterBExternalId: string
+  fighterBName: string
+  fighterBData: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  previousMatchups?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  winnerExternalId?: string | null
   method?: string | null
-  round?: number | null
+  methodNormalized?: string | null
+  finishDetail?: string | null
+  finishPosition?: string | null
+  finishTarget?: string | null
+  resultRound?: number | null
+  resultTime?: string | null
+  resultTimeSeconds?: number | null
+  resultDetails?: string | null
+  referee?: string | null
+  bonus?: string | null
+  resultData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  resultSyncedAt?: Date | string | null
+  externalData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
-  stats?: Prisma.FightStatUncheckedCreateNestedManyWithoutFightInput
-  influences?: Prisma.InfluenceUncheckedCreateNestedManyWithoutFightInput
-  sources?: Prisma.FightSourceUncheckedCreateNestedManyWithoutFightInput
   analyses?: Prisma.AIAnalysisUncheckedCreateNestedManyWithoutFightInput
 }
 
 export type FightUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  cardType?: Prisma.StringFieldUpdateOperationsInput | string
-  cardOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  externalId?: Prisma.StringFieldUpdateOperationsInput | string
+  cardOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  cardSection?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  weightClass?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  divisionSlug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scheduledRounds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isTitleFight?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isMainEvent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.StringFieldUpdateOperationsInput | string
-  winnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  externalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fighterAExternalId?: Prisma.StringFieldUpdateOperationsInput | string
+  fighterAName?: Prisma.StringFieldUpdateOperationsInput | string
+  fighterAData?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  fighterBExternalId?: Prisma.StringFieldUpdateOperationsInput | string
+  fighterBName?: Prisma.StringFieldUpdateOperationsInput | string
+  fighterBData?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  previousMatchups?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  winnerExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   method?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  round?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  methodNormalized?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  finishDetail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  finishPosition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  finishTarget?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resultRound?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  resultTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resultTimeSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  resultDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referee?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bonus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resultData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  resultSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  externalData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   event?: Prisma.EventUpdateOneRequiredWithoutFightsNestedInput
-  fighterA?: Prisma.FighterUpdateOneRequiredWithoutFightsAsFighterANestedInput
-  fighterB?: Prisma.FighterUpdateOneRequiredWithoutFightsAsFighterBNestedInput
-  stats?: Prisma.FightStatUpdateManyWithoutFightNestedInput
-  influences?: Prisma.InfluenceUpdateManyWithoutFightNestedInput
-  sources?: Prisma.FightSourceUpdateManyWithoutFightNestedInput
   analyses?: Prisma.AIAnalysisUpdateManyWithoutFightNestedInput
 }
 
 export type FightUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  externalId?: Prisma.StringFieldUpdateOperationsInput | string
   eventId?: Prisma.StringFieldUpdateOperationsInput | string
-  fighterAId?: Prisma.StringFieldUpdateOperationsInput | string
-  fighterBId?: Prisma.StringFieldUpdateOperationsInput | string
-  cardType?: Prisma.StringFieldUpdateOperationsInput | string
-  cardOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  cardOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  cardSection?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  weightClass?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  divisionSlug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scheduledRounds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isTitleFight?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isMainEvent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.StringFieldUpdateOperationsInput | string
-  winnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  externalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fighterAExternalId?: Prisma.StringFieldUpdateOperationsInput | string
+  fighterAName?: Prisma.StringFieldUpdateOperationsInput | string
+  fighterAData?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  fighterBExternalId?: Prisma.StringFieldUpdateOperationsInput | string
+  fighterBName?: Prisma.StringFieldUpdateOperationsInput | string
+  fighterBData?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  previousMatchups?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  winnerExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   method?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  round?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  methodNormalized?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  finishDetail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  finishPosition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  finishTarget?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resultRound?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  resultTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resultTimeSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  resultDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referee?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bonus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resultData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  resultSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  externalData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  stats?: Prisma.FightStatUncheckedUpdateManyWithoutFightNestedInput
-  influences?: Prisma.InfluenceUncheckedUpdateManyWithoutFightNestedInput
-  sources?: Prisma.FightSourceUncheckedUpdateManyWithoutFightNestedInput
   analyses?: Prisma.AIAnalysisUncheckedUpdateManyWithoutFightNestedInput
 }
 
 export type FightCreateManyInput = {
   id?: string
+  externalId: string
   eventId: string
-  fighterAId: string
-  fighterBId: string
-  cardType?: string
-  cardOrder?: number
+  cardOrder?: number | null
+  cardSection?: string | null
+  weightClass?: string | null
+  divisionSlug?: string | null
+  scheduledRounds?: number | null
+  isTitleFight?: boolean
+  isMainEvent?: boolean
   status?: string
-  winnerId?: string | null
+  externalStatus?: string | null
+  fighterAExternalId: string
+  fighterAName: string
+  fighterAData: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  fighterBExternalId: string
+  fighterBName: string
+  fighterBData: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  previousMatchups?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  winnerExternalId?: string | null
   method?: string | null
-  round?: number | null
+  methodNormalized?: string | null
+  finishDetail?: string | null
+  finishPosition?: string | null
+  finishTarget?: string | null
+  resultRound?: number | null
+  resultTime?: string | null
+  resultTimeSeconds?: number | null
+  resultDetails?: string | null
+  referee?: string | null
+  bonus?: string | null
+  resultData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  resultSyncedAt?: Date | string | null
+  externalData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type FightUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  cardType?: Prisma.StringFieldUpdateOperationsInput | string
-  cardOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  externalId?: Prisma.StringFieldUpdateOperationsInput | string
+  cardOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  cardSection?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  weightClass?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  divisionSlug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scheduledRounds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isTitleFight?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isMainEvent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.StringFieldUpdateOperationsInput | string
-  winnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  externalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fighterAExternalId?: Prisma.StringFieldUpdateOperationsInput | string
+  fighterAName?: Prisma.StringFieldUpdateOperationsInput | string
+  fighterAData?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  fighterBExternalId?: Prisma.StringFieldUpdateOperationsInput | string
+  fighterBName?: Prisma.StringFieldUpdateOperationsInput | string
+  fighterBData?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  previousMatchups?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  winnerExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   method?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  round?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  methodNormalized?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  finishDetail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  finishPosition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  finishTarget?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resultRound?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  resultTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resultTimeSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  resultDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referee?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bonus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resultData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  resultSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  externalData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type FightUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  externalId?: Prisma.StringFieldUpdateOperationsInput | string
   eventId?: Prisma.StringFieldUpdateOperationsInput | string
-  fighterAId?: Prisma.StringFieldUpdateOperationsInput | string
-  fighterBId?: Prisma.StringFieldUpdateOperationsInput | string
-  cardType?: Prisma.StringFieldUpdateOperationsInput | string
-  cardOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  cardOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  cardSection?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  weightClass?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  divisionSlug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scheduledRounds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isTitleFight?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isMainEvent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.StringFieldUpdateOperationsInput | string
-  winnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  externalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fighterAExternalId?: Prisma.StringFieldUpdateOperationsInput | string
+  fighterAName?: Prisma.StringFieldUpdateOperationsInput | string
+  fighterAData?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  fighterBExternalId?: Prisma.StringFieldUpdateOperationsInput | string
+  fighterBName?: Prisma.StringFieldUpdateOperationsInput | string
+  fighterBData?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  previousMatchups?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  winnerExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   method?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  round?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  methodNormalized?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  finishDetail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  finishPosition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  finishTarget?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resultRound?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  resultTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resultTimeSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  resultDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referee?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bonus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resultData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  resultSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  externalData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -499,75 +917,130 @@ export type FightOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type FightEventIdFighterAIdFighterBIdCompoundUniqueInput = {
-  eventId: string
-  fighterAId: string
-  fighterBId: string
-}
-
 export type FightCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  externalId?: Prisma.SortOrder
   eventId?: Prisma.SortOrder
-  fighterAId?: Prisma.SortOrder
-  fighterBId?: Prisma.SortOrder
-  cardType?: Prisma.SortOrder
   cardOrder?: Prisma.SortOrder
+  cardSection?: Prisma.SortOrder
+  weightClass?: Prisma.SortOrder
+  divisionSlug?: Prisma.SortOrder
+  scheduledRounds?: Prisma.SortOrder
+  isTitleFight?: Prisma.SortOrder
+  isMainEvent?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  winnerId?: Prisma.SortOrder
+  externalStatus?: Prisma.SortOrder
+  fighterAExternalId?: Prisma.SortOrder
+  fighterAName?: Prisma.SortOrder
+  fighterAData?: Prisma.SortOrder
+  fighterBExternalId?: Prisma.SortOrder
+  fighterBName?: Prisma.SortOrder
+  fighterBData?: Prisma.SortOrder
+  previousMatchups?: Prisma.SortOrder
+  winnerExternalId?: Prisma.SortOrder
   method?: Prisma.SortOrder
-  round?: Prisma.SortOrder
+  methodNormalized?: Prisma.SortOrder
+  finishDetail?: Prisma.SortOrder
+  finishPosition?: Prisma.SortOrder
+  finishTarget?: Prisma.SortOrder
+  resultRound?: Prisma.SortOrder
+  resultTime?: Prisma.SortOrder
+  resultTimeSeconds?: Prisma.SortOrder
+  resultDetails?: Prisma.SortOrder
+  referee?: Prisma.SortOrder
+  bonus?: Prisma.SortOrder
+  resultData?: Prisma.SortOrder
+  resultSyncedAt?: Prisma.SortOrder
+  externalData?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type FightAvgOrderByAggregateInput = {
   cardOrder?: Prisma.SortOrder
-  round?: Prisma.SortOrder
+  scheduledRounds?: Prisma.SortOrder
+  resultRound?: Prisma.SortOrder
+  resultTimeSeconds?: Prisma.SortOrder
 }
 
 export type FightMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  externalId?: Prisma.SortOrder
   eventId?: Prisma.SortOrder
-  fighterAId?: Prisma.SortOrder
-  fighterBId?: Prisma.SortOrder
-  cardType?: Prisma.SortOrder
   cardOrder?: Prisma.SortOrder
+  cardSection?: Prisma.SortOrder
+  weightClass?: Prisma.SortOrder
+  divisionSlug?: Prisma.SortOrder
+  scheduledRounds?: Prisma.SortOrder
+  isTitleFight?: Prisma.SortOrder
+  isMainEvent?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  winnerId?: Prisma.SortOrder
+  externalStatus?: Prisma.SortOrder
+  fighterAExternalId?: Prisma.SortOrder
+  fighterAName?: Prisma.SortOrder
+  fighterBExternalId?: Prisma.SortOrder
+  fighterBName?: Prisma.SortOrder
+  winnerExternalId?: Prisma.SortOrder
   method?: Prisma.SortOrder
-  round?: Prisma.SortOrder
+  methodNormalized?: Prisma.SortOrder
+  finishDetail?: Prisma.SortOrder
+  finishPosition?: Prisma.SortOrder
+  finishTarget?: Prisma.SortOrder
+  resultRound?: Prisma.SortOrder
+  resultTime?: Prisma.SortOrder
+  resultTimeSeconds?: Prisma.SortOrder
+  resultDetails?: Prisma.SortOrder
+  referee?: Prisma.SortOrder
+  bonus?: Prisma.SortOrder
+  resultSyncedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type FightMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  externalId?: Prisma.SortOrder
   eventId?: Prisma.SortOrder
-  fighterAId?: Prisma.SortOrder
-  fighterBId?: Prisma.SortOrder
-  cardType?: Prisma.SortOrder
   cardOrder?: Prisma.SortOrder
+  cardSection?: Prisma.SortOrder
+  weightClass?: Prisma.SortOrder
+  divisionSlug?: Prisma.SortOrder
+  scheduledRounds?: Prisma.SortOrder
+  isTitleFight?: Prisma.SortOrder
+  isMainEvent?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  winnerId?: Prisma.SortOrder
+  externalStatus?: Prisma.SortOrder
+  fighterAExternalId?: Prisma.SortOrder
+  fighterAName?: Prisma.SortOrder
+  fighterBExternalId?: Prisma.SortOrder
+  fighterBName?: Prisma.SortOrder
+  winnerExternalId?: Prisma.SortOrder
   method?: Prisma.SortOrder
-  round?: Prisma.SortOrder
+  methodNormalized?: Prisma.SortOrder
+  finishDetail?: Prisma.SortOrder
+  finishPosition?: Prisma.SortOrder
+  finishTarget?: Prisma.SortOrder
+  resultRound?: Prisma.SortOrder
+  resultTime?: Prisma.SortOrder
+  resultTimeSeconds?: Prisma.SortOrder
+  resultDetails?: Prisma.SortOrder
+  referee?: Prisma.SortOrder
+  bonus?: Prisma.SortOrder
+  resultSyncedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type FightSumOrderByAggregateInput = {
   cardOrder?: Prisma.SortOrder
-  round?: Prisma.SortOrder
+  scheduledRounds?: Prisma.SortOrder
+  resultRound?: Prisma.SortOrder
+  resultTimeSeconds?: Prisma.SortOrder
 }
 
 export type FightScalarRelationFilter = {
   is?: Prisma.FightWhereInput
   isNot?: Prisma.FightWhereInput
-}
-
-export type FightNullableScalarRelationFilter = {
-  is?: Prisma.FightWhereInput | null
-  isNot?: Prisma.FightWhereInput | null
 }
 
 export type FightCreateNestedManyWithoutEventInput = {
@@ -612,140 +1085,12 @@ export type FightUncheckedUpdateManyWithoutEventNestedInput = {
   deleteMany?: Prisma.FightScalarWhereInput | Prisma.FightScalarWhereInput[]
 }
 
-export type FightCreateNestedManyWithoutFighterAInput = {
-  create?: Prisma.XOR<Prisma.FightCreateWithoutFighterAInput, Prisma.FightUncheckedCreateWithoutFighterAInput> | Prisma.FightCreateWithoutFighterAInput[] | Prisma.FightUncheckedCreateWithoutFighterAInput[]
-  connectOrCreate?: Prisma.FightCreateOrConnectWithoutFighterAInput | Prisma.FightCreateOrConnectWithoutFighterAInput[]
-  createMany?: Prisma.FightCreateManyFighterAInputEnvelope
-  connect?: Prisma.FightWhereUniqueInput | Prisma.FightWhereUniqueInput[]
-}
-
-export type FightCreateNestedManyWithoutFighterBInput = {
-  create?: Prisma.XOR<Prisma.FightCreateWithoutFighterBInput, Prisma.FightUncheckedCreateWithoutFighterBInput> | Prisma.FightCreateWithoutFighterBInput[] | Prisma.FightUncheckedCreateWithoutFighterBInput[]
-  connectOrCreate?: Prisma.FightCreateOrConnectWithoutFighterBInput | Prisma.FightCreateOrConnectWithoutFighterBInput[]
-  createMany?: Prisma.FightCreateManyFighterBInputEnvelope
-  connect?: Prisma.FightWhereUniqueInput | Prisma.FightWhereUniqueInput[]
-}
-
-export type FightUncheckedCreateNestedManyWithoutFighterAInput = {
-  create?: Prisma.XOR<Prisma.FightCreateWithoutFighterAInput, Prisma.FightUncheckedCreateWithoutFighterAInput> | Prisma.FightCreateWithoutFighterAInput[] | Prisma.FightUncheckedCreateWithoutFighterAInput[]
-  connectOrCreate?: Prisma.FightCreateOrConnectWithoutFighterAInput | Prisma.FightCreateOrConnectWithoutFighterAInput[]
-  createMany?: Prisma.FightCreateManyFighterAInputEnvelope
-  connect?: Prisma.FightWhereUniqueInput | Prisma.FightWhereUniqueInput[]
-}
-
-export type FightUncheckedCreateNestedManyWithoutFighterBInput = {
-  create?: Prisma.XOR<Prisma.FightCreateWithoutFighterBInput, Prisma.FightUncheckedCreateWithoutFighterBInput> | Prisma.FightCreateWithoutFighterBInput[] | Prisma.FightUncheckedCreateWithoutFighterBInput[]
-  connectOrCreate?: Prisma.FightCreateOrConnectWithoutFighterBInput | Prisma.FightCreateOrConnectWithoutFighterBInput[]
-  createMany?: Prisma.FightCreateManyFighterBInputEnvelope
-  connect?: Prisma.FightWhereUniqueInput | Prisma.FightWhereUniqueInput[]
-}
-
-export type FightUpdateManyWithoutFighterANestedInput = {
-  create?: Prisma.XOR<Prisma.FightCreateWithoutFighterAInput, Prisma.FightUncheckedCreateWithoutFighterAInput> | Prisma.FightCreateWithoutFighterAInput[] | Prisma.FightUncheckedCreateWithoutFighterAInput[]
-  connectOrCreate?: Prisma.FightCreateOrConnectWithoutFighterAInput | Prisma.FightCreateOrConnectWithoutFighterAInput[]
-  upsert?: Prisma.FightUpsertWithWhereUniqueWithoutFighterAInput | Prisma.FightUpsertWithWhereUniqueWithoutFighterAInput[]
-  createMany?: Prisma.FightCreateManyFighterAInputEnvelope
-  set?: Prisma.FightWhereUniqueInput | Prisma.FightWhereUniqueInput[]
-  disconnect?: Prisma.FightWhereUniqueInput | Prisma.FightWhereUniqueInput[]
-  delete?: Prisma.FightWhereUniqueInput | Prisma.FightWhereUniqueInput[]
-  connect?: Prisma.FightWhereUniqueInput | Prisma.FightWhereUniqueInput[]
-  update?: Prisma.FightUpdateWithWhereUniqueWithoutFighterAInput | Prisma.FightUpdateWithWhereUniqueWithoutFighterAInput[]
-  updateMany?: Prisma.FightUpdateManyWithWhereWithoutFighterAInput | Prisma.FightUpdateManyWithWhereWithoutFighterAInput[]
-  deleteMany?: Prisma.FightScalarWhereInput | Prisma.FightScalarWhereInput[]
-}
-
-export type FightUpdateManyWithoutFighterBNestedInput = {
-  create?: Prisma.XOR<Prisma.FightCreateWithoutFighterBInput, Prisma.FightUncheckedCreateWithoutFighterBInput> | Prisma.FightCreateWithoutFighterBInput[] | Prisma.FightUncheckedCreateWithoutFighterBInput[]
-  connectOrCreate?: Prisma.FightCreateOrConnectWithoutFighterBInput | Prisma.FightCreateOrConnectWithoutFighterBInput[]
-  upsert?: Prisma.FightUpsertWithWhereUniqueWithoutFighterBInput | Prisma.FightUpsertWithWhereUniqueWithoutFighterBInput[]
-  createMany?: Prisma.FightCreateManyFighterBInputEnvelope
-  set?: Prisma.FightWhereUniqueInput | Prisma.FightWhereUniqueInput[]
-  disconnect?: Prisma.FightWhereUniqueInput | Prisma.FightWhereUniqueInput[]
-  delete?: Prisma.FightWhereUniqueInput | Prisma.FightWhereUniqueInput[]
-  connect?: Prisma.FightWhereUniqueInput | Prisma.FightWhereUniqueInput[]
-  update?: Prisma.FightUpdateWithWhereUniqueWithoutFighterBInput | Prisma.FightUpdateWithWhereUniqueWithoutFighterBInput[]
-  updateMany?: Prisma.FightUpdateManyWithWhereWithoutFighterBInput | Prisma.FightUpdateManyWithWhereWithoutFighterBInput[]
-  deleteMany?: Prisma.FightScalarWhereInput | Prisma.FightScalarWhereInput[]
-}
-
-export type FightUncheckedUpdateManyWithoutFighterANestedInput = {
-  create?: Prisma.XOR<Prisma.FightCreateWithoutFighterAInput, Prisma.FightUncheckedCreateWithoutFighterAInput> | Prisma.FightCreateWithoutFighterAInput[] | Prisma.FightUncheckedCreateWithoutFighterAInput[]
-  connectOrCreate?: Prisma.FightCreateOrConnectWithoutFighterAInput | Prisma.FightCreateOrConnectWithoutFighterAInput[]
-  upsert?: Prisma.FightUpsertWithWhereUniqueWithoutFighterAInput | Prisma.FightUpsertWithWhereUniqueWithoutFighterAInput[]
-  createMany?: Prisma.FightCreateManyFighterAInputEnvelope
-  set?: Prisma.FightWhereUniqueInput | Prisma.FightWhereUniqueInput[]
-  disconnect?: Prisma.FightWhereUniqueInput | Prisma.FightWhereUniqueInput[]
-  delete?: Prisma.FightWhereUniqueInput | Prisma.FightWhereUniqueInput[]
-  connect?: Prisma.FightWhereUniqueInput | Prisma.FightWhereUniqueInput[]
-  update?: Prisma.FightUpdateWithWhereUniqueWithoutFighterAInput | Prisma.FightUpdateWithWhereUniqueWithoutFighterAInput[]
-  updateMany?: Prisma.FightUpdateManyWithWhereWithoutFighterAInput | Prisma.FightUpdateManyWithWhereWithoutFighterAInput[]
-  deleteMany?: Prisma.FightScalarWhereInput | Prisma.FightScalarWhereInput[]
-}
-
-export type FightUncheckedUpdateManyWithoutFighterBNestedInput = {
-  create?: Prisma.XOR<Prisma.FightCreateWithoutFighterBInput, Prisma.FightUncheckedCreateWithoutFighterBInput> | Prisma.FightCreateWithoutFighterBInput[] | Prisma.FightUncheckedCreateWithoutFighterBInput[]
-  connectOrCreate?: Prisma.FightCreateOrConnectWithoutFighterBInput | Prisma.FightCreateOrConnectWithoutFighterBInput[]
-  upsert?: Prisma.FightUpsertWithWhereUniqueWithoutFighterBInput | Prisma.FightUpsertWithWhereUniqueWithoutFighterBInput[]
-  createMany?: Prisma.FightCreateManyFighterBInputEnvelope
-  set?: Prisma.FightWhereUniqueInput | Prisma.FightWhereUniqueInput[]
-  disconnect?: Prisma.FightWhereUniqueInput | Prisma.FightWhereUniqueInput[]
-  delete?: Prisma.FightWhereUniqueInput | Prisma.FightWhereUniqueInput[]
-  connect?: Prisma.FightWhereUniqueInput | Prisma.FightWhereUniqueInput[]
-  update?: Prisma.FightUpdateWithWhereUniqueWithoutFighterBInput | Prisma.FightUpdateWithWhereUniqueWithoutFighterBInput[]
-  updateMany?: Prisma.FightUpdateManyWithWhereWithoutFighterBInput | Prisma.FightUpdateManyWithWhereWithoutFighterBInput[]
-  deleteMany?: Prisma.FightScalarWhereInput | Prisma.FightScalarWhereInput[]
-}
-
 export type NullableIntFieldUpdateOperationsInput = {
   set?: number | null
   increment?: number
   decrement?: number
   multiply?: number
   divide?: number
-}
-
-export type FightCreateNestedOneWithoutStatsInput = {
-  create?: Prisma.XOR<Prisma.FightCreateWithoutStatsInput, Prisma.FightUncheckedCreateWithoutStatsInput>
-  connectOrCreate?: Prisma.FightCreateOrConnectWithoutStatsInput
-  connect?: Prisma.FightWhereUniqueInput
-}
-
-export type FightUpdateOneRequiredWithoutStatsNestedInput = {
-  create?: Prisma.XOR<Prisma.FightCreateWithoutStatsInput, Prisma.FightUncheckedCreateWithoutStatsInput>
-  connectOrCreate?: Prisma.FightCreateOrConnectWithoutStatsInput
-  upsert?: Prisma.FightUpsertWithoutStatsInput
-  connect?: Prisma.FightWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.FightUpdateToOneWithWhereWithoutStatsInput, Prisma.FightUpdateWithoutStatsInput>, Prisma.FightUncheckedUpdateWithoutStatsInput>
-}
-
-export type FightCreateNestedOneWithoutInfluencesInput = {
-  create?: Prisma.XOR<Prisma.FightCreateWithoutInfluencesInput, Prisma.FightUncheckedCreateWithoutInfluencesInput>
-  connectOrCreate?: Prisma.FightCreateOrConnectWithoutInfluencesInput
-  connect?: Prisma.FightWhereUniqueInput
-}
-
-export type FightUpdateOneWithoutInfluencesNestedInput = {
-  create?: Prisma.XOR<Prisma.FightCreateWithoutInfluencesInput, Prisma.FightUncheckedCreateWithoutInfluencesInput>
-  connectOrCreate?: Prisma.FightCreateOrConnectWithoutInfluencesInput
-  upsert?: Prisma.FightUpsertWithoutInfluencesInput
-  disconnect?: Prisma.FightWhereInput | boolean
-  delete?: Prisma.FightWhereInput | boolean
-  connect?: Prisma.FightWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.FightUpdateToOneWithWhereWithoutInfluencesInput, Prisma.FightUpdateWithoutInfluencesInput>, Prisma.FightUncheckedUpdateWithoutInfluencesInput>
-}
-
-export type FightCreateNestedOneWithoutSourcesInput = {
-  create?: Prisma.XOR<Prisma.FightCreateWithoutSourcesInput, Prisma.FightUncheckedCreateWithoutSourcesInput>
-  connectOrCreate?: Prisma.FightCreateOrConnectWithoutSourcesInput
-  connect?: Prisma.FightWhereUniqueInput
-}
-
-export type FightUpdateOneRequiredWithoutSourcesNestedInput = {
-  create?: Prisma.XOR<Prisma.FightCreateWithoutSourcesInput, Prisma.FightUncheckedCreateWithoutSourcesInput>
-  connectOrCreate?: Prisma.FightCreateOrConnectWithoutSourcesInput
-  upsert?: Prisma.FightUpsertWithoutSourcesInput
-  connect?: Prisma.FightWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.FightUpdateToOneWithWhereWithoutSourcesInput, Prisma.FightUpdateWithoutSourcesInput>, Prisma.FightUncheckedUpdateWithoutSourcesInput>
 }
 
 export type FightCreateNestedOneWithoutAnalysesInput = {
@@ -764,37 +1109,79 @@ export type FightUpdateOneRequiredWithoutAnalysesNestedInput = {
 
 export type FightCreateWithoutEventInput = {
   id?: string
-  cardType?: string
-  cardOrder?: number
+  externalId: string
+  cardOrder?: number | null
+  cardSection?: string | null
+  weightClass?: string | null
+  divisionSlug?: string | null
+  scheduledRounds?: number | null
+  isTitleFight?: boolean
+  isMainEvent?: boolean
   status?: string
-  winnerId?: string | null
+  externalStatus?: string | null
+  fighterAExternalId: string
+  fighterAName: string
+  fighterAData: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  fighterBExternalId: string
+  fighterBName: string
+  fighterBData: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  previousMatchups?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  winnerExternalId?: string | null
   method?: string | null
-  round?: number | null
+  methodNormalized?: string | null
+  finishDetail?: string | null
+  finishPosition?: string | null
+  finishTarget?: string | null
+  resultRound?: number | null
+  resultTime?: string | null
+  resultTimeSeconds?: number | null
+  resultDetails?: string | null
+  referee?: string | null
+  bonus?: string | null
+  resultData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  resultSyncedAt?: Date | string | null
+  externalData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
-  fighterA: Prisma.FighterCreateNestedOneWithoutFightsAsFighterAInput
-  fighterB: Prisma.FighterCreateNestedOneWithoutFightsAsFighterBInput
-  stats?: Prisma.FightStatCreateNestedManyWithoutFightInput
-  influences?: Prisma.InfluenceCreateNestedManyWithoutFightInput
-  sources?: Prisma.FightSourceCreateNestedManyWithoutFightInput
   analyses?: Prisma.AIAnalysisCreateNestedManyWithoutFightInput
 }
 
 export type FightUncheckedCreateWithoutEventInput = {
   id?: string
-  fighterAId: string
-  fighterBId: string
-  cardType?: string
-  cardOrder?: number
+  externalId: string
+  cardOrder?: number | null
+  cardSection?: string | null
+  weightClass?: string | null
+  divisionSlug?: string | null
+  scheduledRounds?: number | null
+  isTitleFight?: boolean
+  isMainEvent?: boolean
   status?: string
-  winnerId?: string | null
+  externalStatus?: string | null
+  fighterAExternalId: string
+  fighterAName: string
+  fighterAData: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  fighterBExternalId: string
+  fighterBName: string
+  fighterBData: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  previousMatchups?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  winnerExternalId?: string | null
   method?: string | null
-  round?: number | null
+  methodNormalized?: string | null
+  finishDetail?: string | null
+  finishPosition?: string | null
+  finishTarget?: string | null
+  resultRound?: number | null
+  resultTime?: string | null
+  resultTimeSeconds?: number | null
+  resultDetails?: string | null
+  referee?: string | null
+  bonus?: string | null
+  resultData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  resultSyncedAt?: Date | string | null
+  externalData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
-  stats?: Prisma.FightStatUncheckedCreateNestedManyWithoutFightInput
-  influences?: Prisma.InfluenceUncheckedCreateNestedManyWithoutFightInput
-  sources?: Prisma.FightSourceUncheckedCreateNestedManyWithoutFightInput
   analyses?: Prisma.AIAnalysisUncheckedCreateNestedManyWithoutFightInput
 }
 
@@ -829,441 +1216,119 @@ export type FightScalarWhereInput = {
   OR?: Prisma.FightScalarWhereInput[]
   NOT?: Prisma.FightScalarWhereInput | Prisma.FightScalarWhereInput[]
   id?: Prisma.StringFilter<"Fight"> | string
+  externalId?: Prisma.StringFilter<"Fight"> | string
   eventId?: Prisma.StringFilter<"Fight"> | string
-  fighterAId?: Prisma.StringFilter<"Fight"> | string
-  fighterBId?: Prisma.StringFilter<"Fight"> | string
-  cardType?: Prisma.StringFilter<"Fight"> | string
-  cardOrder?: Prisma.IntFilter<"Fight"> | number
+  cardOrder?: Prisma.IntNullableFilter<"Fight"> | number | null
+  cardSection?: Prisma.StringNullableFilter<"Fight"> | string | null
+  weightClass?: Prisma.StringNullableFilter<"Fight"> | string | null
+  divisionSlug?: Prisma.StringNullableFilter<"Fight"> | string | null
+  scheduledRounds?: Prisma.IntNullableFilter<"Fight"> | number | null
+  isTitleFight?: Prisma.BoolFilter<"Fight"> | boolean
+  isMainEvent?: Prisma.BoolFilter<"Fight"> | boolean
   status?: Prisma.StringFilter<"Fight"> | string
-  winnerId?: Prisma.StringNullableFilter<"Fight"> | string | null
+  externalStatus?: Prisma.StringNullableFilter<"Fight"> | string | null
+  fighterAExternalId?: Prisma.StringFilter<"Fight"> | string
+  fighterAName?: Prisma.StringFilter<"Fight"> | string
+  fighterAData?: Prisma.JsonFilter<"Fight">
+  fighterBExternalId?: Prisma.StringFilter<"Fight"> | string
+  fighterBName?: Prisma.StringFilter<"Fight"> | string
+  fighterBData?: Prisma.JsonFilter<"Fight">
+  previousMatchups?: Prisma.JsonNullableFilter<"Fight">
+  winnerExternalId?: Prisma.StringNullableFilter<"Fight"> | string | null
   method?: Prisma.StringNullableFilter<"Fight"> | string | null
-  round?: Prisma.IntNullableFilter<"Fight"> | number | null
+  methodNormalized?: Prisma.StringNullableFilter<"Fight"> | string | null
+  finishDetail?: Prisma.StringNullableFilter<"Fight"> | string | null
+  finishPosition?: Prisma.StringNullableFilter<"Fight"> | string | null
+  finishTarget?: Prisma.StringNullableFilter<"Fight"> | string | null
+  resultRound?: Prisma.IntNullableFilter<"Fight"> | number | null
+  resultTime?: Prisma.StringNullableFilter<"Fight"> | string | null
+  resultTimeSeconds?: Prisma.IntNullableFilter<"Fight"> | number | null
+  resultDetails?: Prisma.StringNullableFilter<"Fight"> | string | null
+  referee?: Prisma.StringNullableFilter<"Fight"> | string | null
+  bonus?: Prisma.StringNullableFilter<"Fight"> | string | null
+  resultData?: Prisma.JsonNullableFilter<"Fight">
+  resultSyncedAt?: Prisma.DateTimeNullableFilter<"Fight"> | Date | string | null
+  externalData?: Prisma.JsonNullableFilter<"Fight">
   createdAt?: Prisma.DateTimeFilter<"Fight"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Fight"> | Date | string
 }
 
-export type FightCreateWithoutFighterAInput = {
-  id?: string
-  cardType?: string
-  cardOrder?: number
-  status?: string
-  winnerId?: string | null
-  method?: string | null
-  round?: number | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  event: Prisma.EventCreateNestedOneWithoutFightsInput
-  fighterB: Prisma.FighterCreateNestedOneWithoutFightsAsFighterBInput
-  stats?: Prisma.FightStatCreateNestedManyWithoutFightInput
-  influences?: Prisma.InfluenceCreateNestedManyWithoutFightInput
-  sources?: Prisma.FightSourceCreateNestedManyWithoutFightInput
-  analyses?: Prisma.AIAnalysisCreateNestedManyWithoutFightInput
-}
-
-export type FightUncheckedCreateWithoutFighterAInput = {
-  id?: string
-  eventId: string
-  fighterBId: string
-  cardType?: string
-  cardOrder?: number
-  status?: string
-  winnerId?: string | null
-  method?: string | null
-  round?: number | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  stats?: Prisma.FightStatUncheckedCreateNestedManyWithoutFightInput
-  influences?: Prisma.InfluenceUncheckedCreateNestedManyWithoutFightInput
-  sources?: Prisma.FightSourceUncheckedCreateNestedManyWithoutFightInput
-  analyses?: Prisma.AIAnalysisUncheckedCreateNestedManyWithoutFightInput
-}
-
-export type FightCreateOrConnectWithoutFighterAInput = {
-  where: Prisma.FightWhereUniqueInput
-  create: Prisma.XOR<Prisma.FightCreateWithoutFighterAInput, Prisma.FightUncheckedCreateWithoutFighterAInput>
-}
-
-export type FightCreateManyFighterAInputEnvelope = {
-  data: Prisma.FightCreateManyFighterAInput | Prisma.FightCreateManyFighterAInput[]
-  skipDuplicates?: boolean
-}
-
-export type FightCreateWithoutFighterBInput = {
-  id?: string
-  cardType?: string
-  cardOrder?: number
-  status?: string
-  winnerId?: string | null
-  method?: string | null
-  round?: number | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  event: Prisma.EventCreateNestedOneWithoutFightsInput
-  fighterA: Prisma.FighterCreateNestedOneWithoutFightsAsFighterAInput
-  stats?: Prisma.FightStatCreateNestedManyWithoutFightInput
-  influences?: Prisma.InfluenceCreateNestedManyWithoutFightInput
-  sources?: Prisma.FightSourceCreateNestedManyWithoutFightInput
-  analyses?: Prisma.AIAnalysisCreateNestedManyWithoutFightInput
-}
-
-export type FightUncheckedCreateWithoutFighterBInput = {
-  id?: string
-  eventId: string
-  fighterAId: string
-  cardType?: string
-  cardOrder?: number
-  status?: string
-  winnerId?: string | null
-  method?: string | null
-  round?: number | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  stats?: Prisma.FightStatUncheckedCreateNestedManyWithoutFightInput
-  influences?: Prisma.InfluenceUncheckedCreateNestedManyWithoutFightInput
-  sources?: Prisma.FightSourceUncheckedCreateNestedManyWithoutFightInput
-  analyses?: Prisma.AIAnalysisUncheckedCreateNestedManyWithoutFightInput
-}
-
-export type FightCreateOrConnectWithoutFighterBInput = {
-  where: Prisma.FightWhereUniqueInput
-  create: Prisma.XOR<Prisma.FightCreateWithoutFighterBInput, Prisma.FightUncheckedCreateWithoutFighterBInput>
-}
-
-export type FightCreateManyFighterBInputEnvelope = {
-  data: Prisma.FightCreateManyFighterBInput | Prisma.FightCreateManyFighterBInput[]
-  skipDuplicates?: boolean
-}
-
-export type FightUpsertWithWhereUniqueWithoutFighterAInput = {
-  where: Prisma.FightWhereUniqueInput
-  update: Prisma.XOR<Prisma.FightUpdateWithoutFighterAInput, Prisma.FightUncheckedUpdateWithoutFighterAInput>
-  create: Prisma.XOR<Prisma.FightCreateWithoutFighterAInput, Prisma.FightUncheckedCreateWithoutFighterAInput>
-}
-
-export type FightUpdateWithWhereUniqueWithoutFighterAInput = {
-  where: Prisma.FightWhereUniqueInput
-  data: Prisma.XOR<Prisma.FightUpdateWithoutFighterAInput, Prisma.FightUncheckedUpdateWithoutFighterAInput>
-}
-
-export type FightUpdateManyWithWhereWithoutFighterAInput = {
-  where: Prisma.FightScalarWhereInput
-  data: Prisma.XOR<Prisma.FightUpdateManyMutationInput, Prisma.FightUncheckedUpdateManyWithoutFighterAInput>
-}
-
-export type FightUpsertWithWhereUniqueWithoutFighterBInput = {
-  where: Prisma.FightWhereUniqueInput
-  update: Prisma.XOR<Prisma.FightUpdateWithoutFighterBInput, Prisma.FightUncheckedUpdateWithoutFighterBInput>
-  create: Prisma.XOR<Prisma.FightCreateWithoutFighterBInput, Prisma.FightUncheckedCreateWithoutFighterBInput>
-}
-
-export type FightUpdateWithWhereUniqueWithoutFighterBInput = {
-  where: Prisma.FightWhereUniqueInput
-  data: Prisma.XOR<Prisma.FightUpdateWithoutFighterBInput, Prisma.FightUncheckedUpdateWithoutFighterBInput>
-}
-
-export type FightUpdateManyWithWhereWithoutFighterBInput = {
-  where: Prisma.FightScalarWhereInput
-  data: Prisma.XOR<Prisma.FightUpdateManyMutationInput, Prisma.FightUncheckedUpdateManyWithoutFighterBInput>
-}
-
-export type FightCreateWithoutStatsInput = {
-  id?: string
-  cardType?: string
-  cardOrder?: number
-  status?: string
-  winnerId?: string | null
-  method?: string | null
-  round?: number | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  event: Prisma.EventCreateNestedOneWithoutFightsInput
-  fighterA: Prisma.FighterCreateNestedOneWithoutFightsAsFighterAInput
-  fighterB: Prisma.FighterCreateNestedOneWithoutFightsAsFighterBInput
-  influences?: Prisma.InfluenceCreateNestedManyWithoutFightInput
-  sources?: Prisma.FightSourceCreateNestedManyWithoutFightInput
-  analyses?: Prisma.AIAnalysisCreateNestedManyWithoutFightInput
-}
-
-export type FightUncheckedCreateWithoutStatsInput = {
-  id?: string
-  eventId: string
-  fighterAId: string
-  fighterBId: string
-  cardType?: string
-  cardOrder?: number
-  status?: string
-  winnerId?: string | null
-  method?: string | null
-  round?: number | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  influences?: Prisma.InfluenceUncheckedCreateNestedManyWithoutFightInput
-  sources?: Prisma.FightSourceUncheckedCreateNestedManyWithoutFightInput
-  analyses?: Prisma.AIAnalysisUncheckedCreateNestedManyWithoutFightInput
-}
-
-export type FightCreateOrConnectWithoutStatsInput = {
-  where: Prisma.FightWhereUniqueInput
-  create: Prisma.XOR<Prisma.FightCreateWithoutStatsInput, Prisma.FightUncheckedCreateWithoutStatsInput>
-}
-
-export type FightUpsertWithoutStatsInput = {
-  update: Prisma.XOR<Prisma.FightUpdateWithoutStatsInput, Prisma.FightUncheckedUpdateWithoutStatsInput>
-  create: Prisma.XOR<Prisma.FightCreateWithoutStatsInput, Prisma.FightUncheckedCreateWithoutStatsInput>
-  where?: Prisma.FightWhereInput
-}
-
-export type FightUpdateToOneWithWhereWithoutStatsInput = {
-  where?: Prisma.FightWhereInput
-  data: Prisma.XOR<Prisma.FightUpdateWithoutStatsInput, Prisma.FightUncheckedUpdateWithoutStatsInput>
-}
-
-export type FightUpdateWithoutStatsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  cardType?: Prisma.StringFieldUpdateOperationsInput | string
-  cardOrder?: Prisma.IntFieldUpdateOperationsInput | number
-  status?: Prisma.StringFieldUpdateOperationsInput | string
-  winnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  method?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  round?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  event?: Prisma.EventUpdateOneRequiredWithoutFightsNestedInput
-  fighterA?: Prisma.FighterUpdateOneRequiredWithoutFightsAsFighterANestedInput
-  fighterB?: Prisma.FighterUpdateOneRequiredWithoutFightsAsFighterBNestedInput
-  influences?: Prisma.InfluenceUpdateManyWithoutFightNestedInput
-  sources?: Prisma.FightSourceUpdateManyWithoutFightNestedInput
-  analyses?: Prisma.AIAnalysisUpdateManyWithoutFightNestedInput
-}
-
-export type FightUncheckedUpdateWithoutStatsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  eventId?: Prisma.StringFieldUpdateOperationsInput | string
-  fighterAId?: Prisma.StringFieldUpdateOperationsInput | string
-  fighterBId?: Prisma.StringFieldUpdateOperationsInput | string
-  cardType?: Prisma.StringFieldUpdateOperationsInput | string
-  cardOrder?: Prisma.IntFieldUpdateOperationsInput | number
-  status?: Prisma.StringFieldUpdateOperationsInput | string
-  winnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  method?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  round?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  influences?: Prisma.InfluenceUncheckedUpdateManyWithoutFightNestedInput
-  sources?: Prisma.FightSourceUncheckedUpdateManyWithoutFightNestedInput
-  analyses?: Prisma.AIAnalysisUncheckedUpdateManyWithoutFightNestedInput
-}
-
-export type FightCreateWithoutInfluencesInput = {
-  id?: string
-  cardType?: string
-  cardOrder?: number
-  status?: string
-  winnerId?: string | null
-  method?: string | null
-  round?: number | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  event: Prisma.EventCreateNestedOneWithoutFightsInput
-  fighterA: Prisma.FighterCreateNestedOneWithoutFightsAsFighterAInput
-  fighterB: Prisma.FighterCreateNestedOneWithoutFightsAsFighterBInput
-  stats?: Prisma.FightStatCreateNestedManyWithoutFightInput
-  sources?: Prisma.FightSourceCreateNestedManyWithoutFightInput
-  analyses?: Prisma.AIAnalysisCreateNestedManyWithoutFightInput
-}
-
-export type FightUncheckedCreateWithoutInfluencesInput = {
-  id?: string
-  eventId: string
-  fighterAId: string
-  fighterBId: string
-  cardType?: string
-  cardOrder?: number
-  status?: string
-  winnerId?: string | null
-  method?: string | null
-  round?: number | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  stats?: Prisma.FightStatUncheckedCreateNestedManyWithoutFightInput
-  sources?: Prisma.FightSourceUncheckedCreateNestedManyWithoutFightInput
-  analyses?: Prisma.AIAnalysisUncheckedCreateNestedManyWithoutFightInput
-}
-
-export type FightCreateOrConnectWithoutInfluencesInput = {
-  where: Prisma.FightWhereUniqueInput
-  create: Prisma.XOR<Prisma.FightCreateWithoutInfluencesInput, Prisma.FightUncheckedCreateWithoutInfluencesInput>
-}
-
-export type FightUpsertWithoutInfluencesInput = {
-  update: Prisma.XOR<Prisma.FightUpdateWithoutInfluencesInput, Prisma.FightUncheckedUpdateWithoutInfluencesInput>
-  create: Prisma.XOR<Prisma.FightCreateWithoutInfluencesInput, Prisma.FightUncheckedCreateWithoutInfluencesInput>
-  where?: Prisma.FightWhereInput
-}
-
-export type FightUpdateToOneWithWhereWithoutInfluencesInput = {
-  where?: Prisma.FightWhereInput
-  data: Prisma.XOR<Prisma.FightUpdateWithoutInfluencesInput, Prisma.FightUncheckedUpdateWithoutInfluencesInput>
-}
-
-export type FightUpdateWithoutInfluencesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  cardType?: Prisma.StringFieldUpdateOperationsInput | string
-  cardOrder?: Prisma.IntFieldUpdateOperationsInput | number
-  status?: Prisma.StringFieldUpdateOperationsInput | string
-  winnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  method?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  round?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  event?: Prisma.EventUpdateOneRequiredWithoutFightsNestedInput
-  fighterA?: Prisma.FighterUpdateOneRequiredWithoutFightsAsFighterANestedInput
-  fighterB?: Prisma.FighterUpdateOneRequiredWithoutFightsAsFighterBNestedInput
-  stats?: Prisma.FightStatUpdateManyWithoutFightNestedInput
-  sources?: Prisma.FightSourceUpdateManyWithoutFightNestedInput
-  analyses?: Prisma.AIAnalysisUpdateManyWithoutFightNestedInput
-}
-
-export type FightUncheckedUpdateWithoutInfluencesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  eventId?: Prisma.StringFieldUpdateOperationsInput | string
-  fighterAId?: Prisma.StringFieldUpdateOperationsInput | string
-  fighterBId?: Prisma.StringFieldUpdateOperationsInput | string
-  cardType?: Prisma.StringFieldUpdateOperationsInput | string
-  cardOrder?: Prisma.IntFieldUpdateOperationsInput | number
-  status?: Prisma.StringFieldUpdateOperationsInput | string
-  winnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  method?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  round?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  stats?: Prisma.FightStatUncheckedUpdateManyWithoutFightNestedInput
-  sources?: Prisma.FightSourceUncheckedUpdateManyWithoutFightNestedInput
-  analyses?: Prisma.AIAnalysisUncheckedUpdateManyWithoutFightNestedInput
-}
-
-export type FightCreateWithoutSourcesInput = {
-  id?: string
-  cardType?: string
-  cardOrder?: number
-  status?: string
-  winnerId?: string | null
-  method?: string | null
-  round?: number | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  event: Prisma.EventCreateNestedOneWithoutFightsInput
-  fighterA: Prisma.FighterCreateNestedOneWithoutFightsAsFighterAInput
-  fighterB: Prisma.FighterCreateNestedOneWithoutFightsAsFighterBInput
-  stats?: Prisma.FightStatCreateNestedManyWithoutFightInput
-  influences?: Prisma.InfluenceCreateNestedManyWithoutFightInput
-  analyses?: Prisma.AIAnalysisCreateNestedManyWithoutFightInput
-}
-
-export type FightUncheckedCreateWithoutSourcesInput = {
-  id?: string
-  eventId: string
-  fighterAId: string
-  fighterBId: string
-  cardType?: string
-  cardOrder?: number
-  status?: string
-  winnerId?: string | null
-  method?: string | null
-  round?: number | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  stats?: Prisma.FightStatUncheckedCreateNestedManyWithoutFightInput
-  influences?: Prisma.InfluenceUncheckedCreateNestedManyWithoutFightInput
-  analyses?: Prisma.AIAnalysisUncheckedCreateNestedManyWithoutFightInput
-}
-
-export type FightCreateOrConnectWithoutSourcesInput = {
-  where: Prisma.FightWhereUniqueInput
-  create: Prisma.XOR<Prisma.FightCreateWithoutSourcesInput, Prisma.FightUncheckedCreateWithoutSourcesInput>
-}
-
-export type FightUpsertWithoutSourcesInput = {
-  update: Prisma.XOR<Prisma.FightUpdateWithoutSourcesInput, Prisma.FightUncheckedUpdateWithoutSourcesInput>
-  create: Prisma.XOR<Prisma.FightCreateWithoutSourcesInput, Prisma.FightUncheckedCreateWithoutSourcesInput>
-  where?: Prisma.FightWhereInput
-}
-
-export type FightUpdateToOneWithWhereWithoutSourcesInput = {
-  where?: Prisma.FightWhereInput
-  data: Prisma.XOR<Prisma.FightUpdateWithoutSourcesInput, Prisma.FightUncheckedUpdateWithoutSourcesInput>
-}
-
-export type FightUpdateWithoutSourcesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  cardType?: Prisma.StringFieldUpdateOperationsInput | string
-  cardOrder?: Prisma.IntFieldUpdateOperationsInput | number
-  status?: Prisma.StringFieldUpdateOperationsInput | string
-  winnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  method?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  round?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  event?: Prisma.EventUpdateOneRequiredWithoutFightsNestedInput
-  fighterA?: Prisma.FighterUpdateOneRequiredWithoutFightsAsFighterANestedInput
-  fighterB?: Prisma.FighterUpdateOneRequiredWithoutFightsAsFighterBNestedInput
-  stats?: Prisma.FightStatUpdateManyWithoutFightNestedInput
-  influences?: Prisma.InfluenceUpdateManyWithoutFightNestedInput
-  analyses?: Prisma.AIAnalysisUpdateManyWithoutFightNestedInput
-}
-
-export type FightUncheckedUpdateWithoutSourcesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  eventId?: Prisma.StringFieldUpdateOperationsInput | string
-  fighterAId?: Prisma.StringFieldUpdateOperationsInput | string
-  fighterBId?: Prisma.StringFieldUpdateOperationsInput | string
-  cardType?: Prisma.StringFieldUpdateOperationsInput | string
-  cardOrder?: Prisma.IntFieldUpdateOperationsInput | number
-  status?: Prisma.StringFieldUpdateOperationsInput | string
-  winnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  method?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  round?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  stats?: Prisma.FightStatUncheckedUpdateManyWithoutFightNestedInput
-  influences?: Prisma.InfluenceUncheckedUpdateManyWithoutFightNestedInput
-  analyses?: Prisma.AIAnalysisUncheckedUpdateManyWithoutFightNestedInput
-}
-
 export type FightCreateWithoutAnalysesInput = {
   id?: string
-  cardType?: string
-  cardOrder?: number
+  externalId: string
+  cardOrder?: number | null
+  cardSection?: string | null
+  weightClass?: string | null
+  divisionSlug?: string | null
+  scheduledRounds?: number | null
+  isTitleFight?: boolean
+  isMainEvent?: boolean
   status?: string
-  winnerId?: string | null
+  externalStatus?: string | null
+  fighterAExternalId: string
+  fighterAName: string
+  fighterAData: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  fighterBExternalId: string
+  fighterBName: string
+  fighterBData: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  previousMatchups?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  winnerExternalId?: string | null
   method?: string | null
-  round?: number | null
+  methodNormalized?: string | null
+  finishDetail?: string | null
+  finishPosition?: string | null
+  finishTarget?: string | null
+  resultRound?: number | null
+  resultTime?: string | null
+  resultTimeSeconds?: number | null
+  resultDetails?: string | null
+  referee?: string | null
+  bonus?: string | null
+  resultData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  resultSyncedAt?: Date | string | null
+  externalData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   event: Prisma.EventCreateNestedOneWithoutFightsInput
-  fighterA: Prisma.FighterCreateNestedOneWithoutFightsAsFighterAInput
-  fighterB: Prisma.FighterCreateNestedOneWithoutFightsAsFighterBInput
-  stats?: Prisma.FightStatCreateNestedManyWithoutFightInput
-  influences?: Prisma.InfluenceCreateNestedManyWithoutFightInput
-  sources?: Prisma.FightSourceCreateNestedManyWithoutFightInput
 }
 
 export type FightUncheckedCreateWithoutAnalysesInput = {
   id?: string
+  externalId: string
   eventId: string
-  fighterAId: string
-  fighterBId: string
-  cardType?: string
-  cardOrder?: number
+  cardOrder?: number | null
+  cardSection?: string | null
+  weightClass?: string | null
+  divisionSlug?: string | null
+  scheduledRounds?: number | null
+  isTitleFight?: boolean
+  isMainEvent?: boolean
   status?: string
-  winnerId?: string | null
+  externalStatus?: string | null
+  fighterAExternalId: string
+  fighterAName: string
+  fighterAData: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  fighterBExternalId: string
+  fighterBName: string
+  fighterBData: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  previousMatchups?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  winnerExternalId?: string | null
   method?: string | null
-  round?: number | null
+  methodNormalized?: string | null
+  finishDetail?: string | null
+  finishPosition?: string | null
+  finishTarget?: string | null
+  resultRound?: number | null
+  resultTime?: string | null
+  resultTimeSeconds?: number | null
+  resultDetails?: string | null
+  referee?: string | null
+  bonus?: string | null
+  resultData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  resultSyncedAt?: Date | string | null
+  externalData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
-  stats?: Prisma.FightStatUncheckedCreateNestedManyWithoutFightInput
-  influences?: Prisma.InfluenceUncheckedCreateNestedManyWithoutFightInput
-  sources?: Prisma.FightSourceUncheckedCreateNestedManyWithoutFightInput
 }
 
 export type FightCreateOrConnectWithoutAnalysesInput = {
@@ -1284,228 +1349,232 @@ export type FightUpdateToOneWithWhereWithoutAnalysesInput = {
 
 export type FightUpdateWithoutAnalysesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  cardType?: Prisma.StringFieldUpdateOperationsInput | string
-  cardOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  externalId?: Prisma.StringFieldUpdateOperationsInput | string
+  cardOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  cardSection?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  weightClass?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  divisionSlug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scheduledRounds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isTitleFight?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isMainEvent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.StringFieldUpdateOperationsInput | string
-  winnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  externalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fighterAExternalId?: Prisma.StringFieldUpdateOperationsInput | string
+  fighterAName?: Prisma.StringFieldUpdateOperationsInput | string
+  fighterAData?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  fighterBExternalId?: Prisma.StringFieldUpdateOperationsInput | string
+  fighterBName?: Prisma.StringFieldUpdateOperationsInput | string
+  fighterBData?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  previousMatchups?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  winnerExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   method?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  round?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  methodNormalized?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  finishDetail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  finishPosition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  finishTarget?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resultRound?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  resultTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resultTimeSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  resultDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referee?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bonus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resultData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  resultSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  externalData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   event?: Prisma.EventUpdateOneRequiredWithoutFightsNestedInput
-  fighterA?: Prisma.FighterUpdateOneRequiredWithoutFightsAsFighterANestedInput
-  fighterB?: Prisma.FighterUpdateOneRequiredWithoutFightsAsFighterBNestedInput
-  stats?: Prisma.FightStatUpdateManyWithoutFightNestedInput
-  influences?: Prisma.InfluenceUpdateManyWithoutFightNestedInput
-  sources?: Prisma.FightSourceUpdateManyWithoutFightNestedInput
 }
 
 export type FightUncheckedUpdateWithoutAnalysesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  externalId?: Prisma.StringFieldUpdateOperationsInput | string
   eventId?: Prisma.StringFieldUpdateOperationsInput | string
-  fighterAId?: Prisma.StringFieldUpdateOperationsInput | string
-  fighterBId?: Prisma.StringFieldUpdateOperationsInput | string
-  cardType?: Prisma.StringFieldUpdateOperationsInput | string
-  cardOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  cardOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  cardSection?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  weightClass?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  divisionSlug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scheduledRounds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isTitleFight?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isMainEvent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.StringFieldUpdateOperationsInput | string
-  winnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  externalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fighterAExternalId?: Prisma.StringFieldUpdateOperationsInput | string
+  fighterAName?: Prisma.StringFieldUpdateOperationsInput | string
+  fighterAData?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  fighterBExternalId?: Prisma.StringFieldUpdateOperationsInput | string
+  fighterBName?: Prisma.StringFieldUpdateOperationsInput | string
+  fighterBData?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  previousMatchups?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  winnerExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   method?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  round?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  methodNormalized?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  finishDetail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  finishPosition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  finishTarget?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resultRound?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  resultTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resultTimeSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  resultDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referee?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bonus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resultData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  resultSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  externalData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  stats?: Prisma.FightStatUncheckedUpdateManyWithoutFightNestedInput
-  influences?: Prisma.InfluenceUncheckedUpdateManyWithoutFightNestedInput
-  sources?: Prisma.FightSourceUncheckedUpdateManyWithoutFightNestedInput
 }
 
 export type FightCreateManyEventInput = {
   id?: string
-  fighterAId: string
-  fighterBId: string
-  cardType?: string
-  cardOrder?: number
+  externalId: string
+  cardOrder?: number | null
+  cardSection?: string | null
+  weightClass?: string | null
+  divisionSlug?: string | null
+  scheduledRounds?: number | null
+  isTitleFight?: boolean
+  isMainEvent?: boolean
   status?: string
-  winnerId?: string | null
+  externalStatus?: string | null
+  fighterAExternalId: string
+  fighterAName: string
+  fighterAData: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  fighterBExternalId: string
+  fighterBName: string
+  fighterBData: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  previousMatchups?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  winnerExternalId?: string | null
   method?: string | null
-  round?: number | null
+  methodNormalized?: string | null
+  finishDetail?: string | null
+  finishPosition?: string | null
+  finishTarget?: string | null
+  resultRound?: number | null
+  resultTime?: string | null
+  resultTimeSeconds?: number | null
+  resultDetails?: string | null
+  referee?: string | null
+  bonus?: string | null
+  resultData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  resultSyncedAt?: Date | string | null
+  externalData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type FightUpdateWithoutEventInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  cardType?: Prisma.StringFieldUpdateOperationsInput | string
-  cardOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  externalId?: Prisma.StringFieldUpdateOperationsInput | string
+  cardOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  cardSection?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  weightClass?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  divisionSlug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scheduledRounds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isTitleFight?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isMainEvent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.StringFieldUpdateOperationsInput | string
-  winnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  externalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fighterAExternalId?: Prisma.StringFieldUpdateOperationsInput | string
+  fighterAName?: Prisma.StringFieldUpdateOperationsInput | string
+  fighterAData?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  fighterBExternalId?: Prisma.StringFieldUpdateOperationsInput | string
+  fighterBName?: Prisma.StringFieldUpdateOperationsInput | string
+  fighterBData?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  previousMatchups?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  winnerExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   method?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  round?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  methodNormalized?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  finishDetail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  finishPosition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  finishTarget?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resultRound?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  resultTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resultTimeSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  resultDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referee?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bonus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resultData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  resultSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  externalData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  fighterA?: Prisma.FighterUpdateOneRequiredWithoutFightsAsFighterANestedInput
-  fighterB?: Prisma.FighterUpdateOneRequiredWithoutFightsAsFighterBNestedInput
-  stats?: Prisma.FightStatUpdateManyWithoutFightNestedInput
-  influences?: Prisma.InfluenceUpdateManyWithoutFightNestedInput
-  sources?: Prisma.FightSourceUpdateManyWithoutFightNestedInput
   analyses?: Prisma.AIAnalysisUpdateManyWithoutFightNestedInput
 }
 
 export type FightUncheckedUpdateWithoutEventInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  fighterAId?: Prisma.StringFieldUpdateOperationsInput | string
-  fighterBId?: Prisma.StringFieldUpdateOperationsInput | string
-  cardType?: Prisma.StringFieldUpdateOperationsInput | string
-  cardOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  externalId?: Prisma.StringFieldUpdateOperationsInput | string
+  cardOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  cardSection?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  weightClass?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  divisionSlug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scheduledRounds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isTitleFight?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isMainEvent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.StringFieldUpdateOperationsInput | string
-  winnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  externalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fighterAExternalId?: Prisma.StringFieldUpdateOperationsInput | string
+  fighterAName?: Prisma.StringFieldUpdateOperationsInput | string
+  fighterAData?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  fighterBExternalId?: Prisma.StringFieldUpdateOperationsInput | string
+  fighterBName?: Prisma.StringFieldUpdateOperationsInput | string
+  fighterBData?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  previousMatchups?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  winnerExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   method?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  round?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  methodNormalized?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  finishDetail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  finishPosition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  finishTarget?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resultRound?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  resultTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resultTimeSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  resultDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referee?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bonus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resultData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  resultSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  externalData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  stats?: Prisma.FightStatUncheckedUpdateManyWithoutFightNestedInput
-  influences?: Prisma.InfluenceUncheckedUpdateManyWithoutFightNestedInput
-  sources?: Prisma.FightSourceUncheckedUpdateManyWithoutFightNestedInput
   analyses?: Prisma.AIAnalysisUncheckedUpdateManyWithoutFightNestedInput
 }
 
 export type FightUncheckedUpdateManyWithoutEventInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  fighterAId?: Prisma.StringFieldUpdateOperationsInput | string
-  fighterBId?: Prisma.StringFieldUpdateOperationsInput | string
-  cardType?: Prisma.StringFieldUpdateOperationsInput | string
-  cardOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  externalId?: Prisma.StringFieldUpdateOperationsInput | string
+  cardOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  cardSection?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  weightClass?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  divisionSlug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scheduledRounds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isTitleFight?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isMainEvent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.StringFieldUpdateOperationsInput | string
-  winnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  externalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fighterAExternalId?: Prisma.StringFieldUpdateOperationsInput | string
+  fighterAName?: Prisma.StringFieldUpdateOperationsInput | string
+  fighterAData?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  fighterBExternalId?: Prisma.StringFieldUpdateOperationsInput | string
+  fighterBName?: Prisma.StringFieldUpdateOperationsInput | string
+  fighterBData?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  previousMatchups?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  winnerExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   method?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  round?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type FightCreateManyFighterAInput = {
-  id?: string
-  eventId: string
-  fighterBId: string
-  cardType?: string
-  cardOrder?: number
-  status?: string
-  winnerId?: string | null
-  method?: string | null
-  round?: number | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-}
-
-export type FightCreateManyFighterBInput = {
-  id?: string
-  eventId: string
-  fighterAId: string
-  cardType?: string
-  cardOrder?: number
-  status?: string
-  winnerId?: string | null
-  method?: string | null
-  round?: number | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-}
-
-export type FightUpdateWithoutFighterAInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  cardType?: Prisma.StringFieldUpdateOperationsInput | string
-  cardOrder?: Prisma.IntFieldUpdateOperationsInput | number
-  status?: Prisma.StringFieldUpdateOperationsInput | string
-  winnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  method?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  round?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  event?: Prisma.EventUpdateOneRequiredWithoutFightsNestedInput
-  fighterB?: Prisma.FighterUpdateOneRequiredWithoutFightsAsFighterBNestedInput
-  stats?: Prisma.FightStatUpdateManyWithoutFightNestedInput
-  influences?: Prisma.InfluenceUpdateManyWithoutFightNestedInput
-  sources?: Prisma.FightSourceUpdateManyWithoutFightNestedInput
-  analyses?: Prisma.AIAnalysisUpdateManyWithoutFightNestedInput
-}
-
-export type FightUncheckedUpdateWithoutFighterAInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  eventId?: Prisma.StringFieldUpdateOperationsInput | string
-  fighterBId?: Prisma.StringFieldUpdateOperationsInput | string
-  cardType?: Prisma.StringFieldUpdateOperationsInput | string
-  cardOrder?: Prisma.IntFieldUpdateOperationsInput | number
-  status?: Prisma.StringFieldUpdateOperationsInput | string
-  winnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  method?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  round?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  stats?: Prisma.FightStatUncheckedUpdateManyWithoutFightNestedInput
-  influences?: Prisma.InfluenceUncheckedUpdateManyWithoutFightNestedInput
-  sources?: Prisma.FightSourceUncheckedUpdateManyWithoutFightNestedInput
-  analyses?: Prisma.AIAnalysisUncheckedUpdateManyWithoutFightNestedInput
-}
-
-export type FightUncheckedUpdateManyWithoutFighterAInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  eventId?: Prisma.StringFieldUpdateOperationsInput | string
-  fighterBId?: Prisma.StringFieldUpdateOperationsInput | string
-  cardType?: Prisma.StringFieldUpdateOperationsInput | string
-  cardOrder?: Prisma.IntFieldUpdateOperationsInput | number
-  status?: Prisma.StringFieldUpdateOperationsInput | string
-  winnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  method?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  round?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type FightUpdateWithoutFighterBInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  cardType?: Prisma.StringFieldUpdateOperationsInput | string
-  cardOrder?: Prisma.IntFieldUpdateOperationsInput | number
-  status?: Prisma.StringFieldUpdateOperationsInput | string
-  winnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  method?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  round?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  event?: Prisma.EventUpdateOneRequiredWithoutFightsNestedInput
-  fighterA?: Prisma.FighterUpdateOneRequiredWithoutFightsAsFighterANestedInput
-  stats?: Prisma.FightStatUpdateManyWithoutFightNestedInput
-  influences?: Prisma.InfluenceUpdateManyWithoutFightNestedInput
-  sources?: Prisma.FightSourceUpdateManyWithoutFightNestedInput
-  analyses?: Prisma.AIAnalysisUpdateManyWithoutFightNestedInput
-}
-
-export type FightUncheckedUpdateWithoutFighterBInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  eventId?: Prisma.StringFieldUpdateOperationsInput | string
-  fighterAId?: Prisma.StringFieldUpdateOperationsInput | string
-  cardType?: Prisma.StringFieldUpdateOperationsInput | string
-  cardOrder?: Prisma.IntFieldUpdateOperationsInput | number
-  status?: Prisma.StringFieldUpdateOperationsInput | string
-  winnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  method?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  round?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  stats?: Prisma.FightStatUncheckedUpdateManyWithoutFightNestedInput
-  influences?: Prisma.InfluenceUncheckedUpdateManyWithoutFightNestedInput
-  sources?: Prisma.FightSourceUncheckedUpdateManyWithoutFightNestedInput
-  analyses?: Prisma.AIAnalysisUncheckedUpdateManyWithoutFightNestedInput
-}
-
-export type FightUncheckedUpdateManyWithoutFighterBInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  eventId?: Prisma.StringFieldUpdateOperationsInput | string
-  fighterAId?: Prisma.StringFieldUpdateOperationsInput | string
-  cardType?: Prisma.StringFieldUpdateOperationsInput | string
-  cardOrder?: Prisma.IntFieldUpdateOperationsInput | number
-  status?: Prisma.StringFieldUpdateOperationsInput | string
-  winnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  method?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  round?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  methodNormalized?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  finishDetail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  finishPosition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  finishTarget?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resultRound?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  resultTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resultTimeSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  resultDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referee?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bonus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resultData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  resultSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  externalData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1516,16 +1585,10 @@ export type FightUncheckedUpdateManyWithoutFighterBInput = {
  */
 
 export type FightCountOutputType = {
-  stats: number
-  influences: number
-  sources: number
   analyses: number
 }
 
 export type FightCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  stats?: boolean | FightCountOutputTypeCountStatsArgs
-  influences?: boolean | FightCountOutputTypeCountInfluencesArgs
-  sources?: boolean | FightCountOutputTypeCountSourcesArgs
   analyses?: boolean | FightCountOutputTypeCountAnalysesArgs
 }
 
@@ -1542,27 +1605,6 @@ export type FightCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extens
 /**
  * FightCountOutputType without action
  */
-export type FightCountOutputTypeCountStatsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.FightStatWhereInput
-}
-
-/**
- * FightCountOutputType without action
- */
-export type FightCountOutputTypeCountInfluencesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.InfluenceWhereInput
-}
-
-/**
- * FightCountOutputType without action
- */
-export type FightCountOutputTypeCountSourcesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.FightSourceWhereInput
-}
-
-/**
- * FightCountOutputType without action
- */
 export type FightCountOutputTypeCountAnalysesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.AIAnalysisWhereInput
 }
@@ -1570,122 +1612,219 @@ export type FightCountOutputTypeCountAnalysesArgs<ExtArgs extends runtime.Types.
 
 export type FightSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  externalId?: boolean
   eventId?: boolean
-  fighterAId?: boolean
-  fighterBId?: boolean
-  cardType?: boolean
   cardOrder?: boolean
+  cardSection?: boolean
+  weightClass?: boolean
+  divisionSlug?: boolean
+  scheduledRounds?: boolean
+  isTitleFight?: boolean
+  isMainEvent?: boolean
   status?: boolean
-  winnerId?: boolean
+  externalStatus?: boolean
+  fighterAExternalId?: boolean
+  fighterAName?: boolean
+  fighterAData?: boolean
+  fighterBExternalId?: boolean
+  fighterBName?: boolean
+  fighterBData?: boolean
+  previousMatchups?: boolean
+  winnerExternalId?: boolean
   method?: boolean
-  round?: boolean
+  methodNormalized?: boolean
+  finishDetail?: boolean
+  finishPosition?: boolean
+  finishTarget?: boolean
+  resultRound?: boolean
+  resultTime?: boolean
+  resultTimeSeconds?: boolean
+  resultDetails?: boolean
+  referee?: boolean
+  bonus?: boolean
+  resultData?: boolean
+  resultSyncedAt?: boolean
+  externalData?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   event?: boolean | Prisma.EventDefaultArgs<ExtArgs>
-  fighterA?: boolean | Prisma.FighterDefaultArgs<ExtArgs>
-  fighterB?: boolean | Prisma.FighterDefaultArgs<ExtArgs>
-  stats?: boolean | Prisma.Fight$statsArgs<ExtArgs>
-  influences?: boolean | Prisma.Fight$influencesArgs<ExtArgs>
-  sources?: boolean | Prisma.Fight$sourcesArgs<ExtArgs>
   analyses?: boolean | Prisma.Fight$analysesArgs<ExtArgs>
   _count?: boolean | Prisma.FightCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["fight"]>
 
 export type FightSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  externalId?: boolean
   eventId?: boolean
-  fighterAId?: boolean
-  fighterBId?: boolean
-  cardType?: boolean
   cardOrder?: boolean
+  cardSection?: boolean
+  weightClass?: boolean
+  divisionSlug?: boolean
+  scheduledRounds?: boolean
+  isTitleFight?: boolean
+  isMainEvent?: boolean
   status?: boolean
-  winnerId?: boolean
+  externalStatus?: boolean
+  fighterAExternalId?: boolean
+  fighterAName?: boolean
+  fighterAData?: boolean
+  fighterBExternalId?: boolean
+  fighterBName?: boolean
+  fighterBData?: boolean
+  previousMatchups?: boolean
+  winnerExternalId?: boolean
   method?: boolean
-  round?: boolean
+  methodNormalized?: boolean
+  finishDetail?: boolean
+  finishPosition?: boolean
+  finishTarget?: boolean
+  resultRound?: boolean
+  resultTime?: boolean
+  resultTimeSeconds?: boolean
+  resultDetails?: boolean
+  referee?: boolean
+  bonus?: boolean
+  resultData?: boolean
+  resultSyncedAt?: boolean
+  externalData?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   event?: boolean | Prisma.EventDefaultArgs<ExtArgs>
-  fighterA?: boolean | Prisma.FighterDefaultArgs<ExtArgs>
-  fighterB?: boolean | Prisma.FighterDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["fight"]>
 
 export type FightSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  externalId?: boolean
   eventId?: boolean
-  fighterAId?: boolean
-  fighterBId?: boolean
-  cardType?: boolean
   cardOrder?: boolean
+  cardSection?: boolean
+  weightClass?: boolean
+  divisionSlug?: boolean
+  scheduledRounds?: boolean
+  isTitleFight?: boolean
+  isMainEvent?: boolean
   status?: boolean
-  winnerId?: boolean
+  externalStatus?: boolean
+  fighterAExternalId?: boolean
+  fighterAName?: boolean
+  fighterAData?: boolean
+  fighterBExternalId?: boolean
+  fighterBName?: boolean
+  fighterBData?: boolean
+  previousMatchups?: boolean
+  winnerExternalId?: boolean
   method?: boolean
-  round?: boolean
+  methodNormalized?: boolean
+  finishDetail?: boolean
+  finishPosition?: boolean
+  finishTarget?: boolean
+  resultRound?: boolean
+  resultTime?: boolean
+  resultTimeSeconds?: boolean
+  resultDetails?: boolean
+  referee?: boolean
+  bonus?: boolean
+  resultData?: boolean
+  resultSyncedAt?: boolean
+  externalData?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   event?: boolean | Prisma.EventDefaultArgs<ExtArgs>
-  fighterA?: boolean | Prisma.FighterDefaultArgs<ExtArgs>
-  fighterB?: boolean | Prisma.FighterDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["fight"]>
 
 export type FightSelectScalar = {
   id?: boolean
+  externalId?: boolean
   eventId?: boolean
-  fighterAId?: boolean
-  fighterBId?: boolean
-  cardType?: boolean
   cardOrder?: boolean
+  cardSection?: boolean
+  weightClass?: boolean
+  divisionSlug?: boolean
+  scheduledRounds?: boolean
+  isTitleFight?: boolean
+  isMainEvent?: boolean
   status?: boolean
-  winnerId?: boolean
+  externalStatus?: boolean
+  fighterAExternalId?: boolean
+  fighterAName?: boolean
+  fighterAData?: boolean
+  fighterBExternalId?: boolean
+  fighterBName?: boolean
+  fighterBData?: boolean
+  previousMatchups?: boolean
+  winnerExternalId?: boolean
   method?: boolean
-  round?: boolean
+  methodNormalized?: boolean
+  finishDetail?: boolean
+  finishPosition?: boolean
+  finishTarget?: boolean
+  resultRound?: boolean
+  resultTime?: boolean
+  resultTimeSeconds?: boolean
+  resultDetails?: boolean
+  referee?: boolean
+  bonus?: boolean
+  resultData?: boolean
+  resultSyncedAt?: boolean
+  externalData?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type FightOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "eventId" | "fighterAId" | "fighterBId" | "cardType" | "cardOrder" | "status" | "winnerId" | "method" | "round" | "createdAt" | "updatedAt", ExtArgs["result"]["fight"]>
+export type FightOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "externalId" | "eventId" | "cardOrder" | "cardSection" | "weightClass" | "divisionSlug" | "scheduledRounds" | "isTitleFight" | "isMainEvent" | "status" | "externalStatus" | "fighterAExternalId" | "fighterAName" | "fighterAData" | "fighterBExternalId" | "fighterBName" | "fighterBData" | "previousMatchups" | "winnerExternalId" | "method" | "methodNormalized" | "finishDetail" | "finishPosition" | "finishTarget" | "resultRound" | "resultTime" | "resultTimeSeconds" | "resultDetails" | "referee" | "bonus" | "resultData" | "resultSyncedAt" | "externalData" | "createdAt" | "updatedAt", ExtArgs["result"]["fight"]>
 export type FightInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   event?: boolean | Prisma.EventDefaultArgs<ExtArgs>
-  fighterA?: boolean | Prisma.FighterDefaultArgs<ExtArgs>
-  fighterB?: boolean | Prisma.FighterDefaultArgs<ExtArgs>
-  stats?: boolean | Prisma.Fight$statsArgs<ExtArgs>
-  influences?: boolean | Prisma.Fight$influencesArgs<ExtArgs>
-  sources?: boolean | Prisma.Fight$sourcesArgs<ExtArgs>
   analyses?: boolean | Prisma.Fight$analysesArgs<ExtArgs>
   _count?: boolean | Prisma.FightCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type FightIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   event?: boolean | Prisma.EventDefaultArgs<ExtArgs>
-  fighterA?: boolean | Prisma.FighterDefaultArgs<ExtArgs>
-  fighterB?: boolean | Prisma.FighterDefaultArgs<ExtArgs>
 }
 export type FightIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   event?: boolean | Prisma.EventDefaultArgs<ExtArgs>
-  fighterA?: boolean | Prisma.FighterDefaultArgs<ExtArgs>
-  fighterB?: boolean | Prisma.FighterDefaultArgs<ExtArgs>
 }
 
 export type $FightPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Fight"
   objects: {
     event: Prisma.$EventPayload<ExtArgs>
-    fighterA: Prisma.$FighterPayload<ExtArgs>
-    fighterB: Prisma.$FighterPayload<ExtArgs>
-    stats: Prisma.$FightStatPayload<ExtArgs>[]
-    influences: Prisma.$InfluencePayload<ExtArgs>[]
-    sources: Prisma.$FightSourcePayload<ExtArgs>[]
     analyses: Prisma.$AIAnalysisPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
+    externalId: string
     eventId: string
-    fighterAId: string
-    fighterBId: string
-    cardType: string
-    cardOrder: number
+    cardOrder: number | null
+    cardSection: string | null
+    weightClass: string | null
+    divisionSlug: string | null
+    scheduledRounds: number | null
+    isTitleFight: boolean
+    isMainEvent: boolean
     status: string
-    winnerId: string | null
+    externalStatus: string | null
+    fighterAExternalId: string
+    fighterAName: string
+    fighterAData: runtime.JsonValue
+    fighterBExternalId: string
+    fighterBName: string
+    fighterBData: runtime.JsonValue
+    previousMatchups: runtime.JsonValue | null
+    winnerExternalId: string | null
     method: string | null
-    round: number | null
+    methodNormalized: string | null
+    finishDetail: string | null
+    finishPosition: string | null
+    finishTarget: string | null
+    resultRound: number | null
+    resultTime: string | null
+    resultTimeSeconds: number | null
+    resultDetails: string | null
+    referee: string | null
+    bonus: string | null
+    resultData: runtime.JsonValue | null
+    resultSyncedAt: Date | null
+    externalData: runtime.JsonValue | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["fight"]>
@@ -2083,11 +2222,6 @@ readonly fields: FightFieldRefs;
 export interface Prisma__FightClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   event<T extends Prisma.EventDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.EventDefaultArgs<ExtArgs>>): Prisma.Prisma__EventClient<runtime.Types.Result.GetResult<Prisma.$EventPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  fighterA<T extends Prisma.FighterDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FighterDefaultArgs<ExtArgs>>): Prisma.Prisma__FighterClient<runtime.Types.Result.GetResult<Prisma.$FighterPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  fighterB<T extends Prisma.FighterDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FighterDefaultArgs<ExtArgs>>): Prisma.Prisma__FighterClient<runtime.Types.Result.GetResult<Prisma.$FighterPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  stats<T extends Prisma.Fight$statsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Fight$statsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FightStatPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  influences<T extends Prisma.Fight$influencesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Fight$influencesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InfluencePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  sources<T extends Prisma.Fight$sourcesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Fight$sourcesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FightSourcePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   analyses<T extends Prisma.Fight$analysesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Fight$analysesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AIAnalysisPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -2119,15 +2253,39 @@ export interface Prisma__FightClient<T, Null = never, ExtArgs extends runtime.Ty
  */
 export interface FightFieldRefs {
   readonly id: Prisma.FieldRef<"Fight", 'String'>
+  readonly externalId: Prisma.FieldRef<"Fight", 'String'>
   readonly eventId: Prisma.FieldRef<"Fight", 'String'>
-  readonly fighterAId: Prisma.FieldRef<"Fight", 'String'>
-  readonly fighterBId: Prisma.FieldRef<"Fight", 'String'>
-  readonly cardType: Prisma.FieldRef<"Fight", 'String'>
   readonly cardOrder: Prisma.FieldRef<"Fight", 'Int'>
+  readonly cardSection: Prisma.FieldRef<"Fight", 'String'>
+  readonly weightClass: Prisma.FieldRef<"Fight", 'String'>
+  readonly divisionSlug: Prisma.FieldRef<"Fight", 'String'>
+  readonly scheduledRounds: Prisma.FieldRef<"Fight", 'Int'>
+  readonly isTitleFight: Prisma.FieldRef<"Fight", 'Boolean'>
+  readonly isMainEvent: Prisma.FieldRef<"Fight", 'Boolean'>
   readonly status: Prisma.FieldRef<"Fight", 'String'>
-  readonly winnerId: Prisma.FieldRef<"Fight", 'String'>
+  readonly externalStatus: Prisma.FieldRef<"Fight", 'String'>
+  readonly fighterAExternalId: Prisma.FieldRef<"Fight", 'String'>
+  readonly fighterAName: Prisma.FieldRef<"Fight", 'String'>
+  readonly fighterAData: Prisma.FieldRef<"Fight", 'Json'>
+  readonly fighterBExternalId: Prisma.FieldRef<"Fight", 'String'>
+  readonly fighterBName: Prisma.FieldRef<"Fight", 'String'>
+  readonly fighterBData: Prisma.FieldRef<"Fight", 'Json'>
+  readonly previousMatchups: Prisma.FieldRef<"Fight", 'Json'>
+  readonly winnerExternalId: Prisma.FieldRef<"Fight", 'String'>
   readonly method: Prisma.FieldRef<"Fight", 'String'>
-  readonly round: Prisma.FieldRef<"Fight", 'Int'>
+  readonly methodNormalized: Prisma.FieldRef<"Fight", 'String'>
+  readonly finishDetail: Prisma.FieldRef<"Fight", 'String'>
+  readonly finishPosition: Prisma.FieldRef<"Fight", 'String'>
+  readonly finishTarget: Prisma.FieldRef<"Fight", 'String'>
+  readonly resultRound: Prisma.FieldRef<"Fight", 'Int'>
+  readonly resultTime: Prisma.FieldRef<"Fight", 'String'>
+  readonly resultTimeSeconds: Prisma.FieldRef<"Fight", 'Int'>
+  readonly resultDetails: Prisma.FieldRef<"Fight", 'String'>
+  readonly referee: Prisma.FieldRef<"Fight", 'String'>
+  readonly bonus: Prisma.FieldRef<"Fight", 'String'>
+  readonly resultData: Prisma.FieldRef<"Fight", 'Json'>
+  readonly resultSyncedAt: Prisma.FieldRef<"Fight", 'DateTime'>
+  readonly externalData: Prisma.FieldRef<"Fight", 'Json'>
   readonly createdAt: Prisma.FieldRef<"Fight", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Fight", 'DateTime'>
 }
@@ -2528,78 +2686,6 @@ export type FightDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Limit how many Fights to delete.
    */
   limit?: number
-}
-
-/**
- * Fight.stats
- */
-export type Fight$statsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the FightStat
-   */
-  select?: Prisma.FightStatSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the FightStat
-   */
-  omit?: Prisma.FightStatOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.FightStatInclude<ExtArgs> | null
-  where?: Prisma.FightStatWhereInput
-  orderBy?: Prisma.FightStatOrderByWithRelationInput | Prisma.FightStatOrderByWithRelationInput[]
-  cursor?: Prisma.FightStatWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.FightStatScalarFieldEnum | Prisma.FightStatScalarFieldEnum[]
-}
-
-/**
- * Fight.influences
- */
-export type Fight$influencesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Influence
-   */
-  select?: Prisma.InfluenceSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Influence
-   */
-  omit?: Prisma.InfluenceOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.InfluenceInclude<ExtArgs> | null
-  where?: Prisma.InfluenceWhereInput
-  orderBy?: Prisma.InfluenceOrderByWithRelationInput | Prisma.InfluenceOrderByWithRelationInput[]
-  cursor?: Prisma.InfluenceWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.InfluenceScalarFieldEnum | Prisma.InfluenceScalarFieldEnum[]
-}
-
-/**
- * Fight.sources
- */
-export type Fight$sourcesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the FightSource
-   */
-  select?: Prisma.FightSourceSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the FightSource
-   */
-  omit?: Prisma.FightSourceOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.FightSourceInclude<ExtArgs> | null
-  where?: Prisma.FightSourceWhereInput
-  orderBy?: Prisma.FightSourceOrderByWithRelationInput | Prisma.FightSourceOrderByWithRelationInput[]
-  cursor?: Prisma.FightSourceWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.FightSourceScalarFieldEnum | Prisma.FightSourceScalarFieldEnum[]
 }
 
 /**

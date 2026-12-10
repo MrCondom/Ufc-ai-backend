@@ -26,36 +26,76 @@ export type AggregateEvent = {
 
 export type EventMinAggregateOutputType = {
   id: string | null
+  externalId: string | null
+  slug: string | null
   name: string | null
+  shortTitle: string | null
+  organization: string | null
+  sport: string | null
   startAt: Date | null
-  endAt: Date | null
-  location: string | null
-  publicationStatus: string | null
-  publishedAt: Date | null
+  mainCardAt: Date | null
+  prelimsAt: Date | null
+  earlyPrelimsAt: Date | null
+  timezone: string | null
+  status: string | null
+  externalStatus: string | null
+  venue: string | null
+  city: string | null
+  region: string | null
+  country: string | null
+  isPpv: boolean | null
+  isTitleCard: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
 
 export type EventMaxAggregateOutputType = {
   id: string | null
+  externalId: string | null
+  slug: string | null
   name: string | null
+  shortTitle: string | null
+  organization: string | null
+  sport: string | null
   startAt: Date | null
-  endAt: Date | null
-  location: string | null
-  publicationStatus: string | null
-  publishedAt: Date | null
+  mainCardAt: Date | null
+  prelimsAt: Date | null
+  earlyPrelimsAt: Date | null
+  timezone: string | null
+  status: string | null
+  externalStatus: string | null
+  venue: string | null
+  city: string | null
+  region: string | null
+  country: string | null
+  isPpv: boolean | null
+  isTitleCard: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
 
 export type EventCountAggregateOutputType = {
   id: number
+  externalId: number
+  slug: number
   name: number
+  shortTitle: number
+  organization: number
+  sport: number
   startAt: number
-  endAt: number
-  location: number
-  publicationStatus: number
-  publishedAt: number
+  mainCardAt: number
+  prelimsAt: number
+  earlyPrelimsAt: number
+  timezone: number
+  status: number
+  externalStatus: number
+  venue: number
+  city: number
+  region: number
+  country: number
+  isPpv: number
+  isTitleCard: number
+  externalData: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -64,36 +104,76 @@ export type EventCountAggregateOutputType = {
 
 export type EventMinAggregateInputType = {
   id?: true
+  externalId?: true
+  slug?: true
   name?: true
+  shortTitle?: true
+  organization?: true
+  sport?: true
   startAt?: true
-  endAt?: true
-  location?: true
-  publicationStatus?: true
-  publishedAt?: true
+  mainCardAt?: true
+  prelimsAt?: true
+  earlyPrelimsAt?: true
+  timezone?: true
+  status?: true
+  externalStatus?: true
+  venue?: true
+  city?: true
+  region?: true
+  country?: true
+  isPpv?: true
+  isTitleCard?: true
   createdAt?: true
   updatedAt?: true
 }
 
 export type EventMaxAggregateInputType = {
   id?: true
+  externalId?: true
+  slug?: true
   name?: true
+  shortTitle?: true
+  organization?: true
+  sport?: true
   startAt?: true
-  endAt?: true
-  location?: true
-  publicationStatus?: true
-  publishedAt?: true
+  mainCardAt?: true
+  prelimsAt?: true
+  earlyPrelimsAt?: true
+  timezone?: true
+  status?: true
+  externalStatus?: true
+  venue?: true
+  city?: true
+  region?: true
+  country?: true
+  isPpv?: true
+  isTitleCard?: true
   createdAt?: true
   updatedAt?: true
 }
 
 export type EventCountAggregateInputType = {
   id?: true
+  externalId?: true
+  slug?: true
   name?: true
+  shortTitle?: true
+  organization?: true
+  sport?: true
   startAt?: true
-  endAt?: true
-  location?: true
-  publicationStatus?: true
-  publishedAt?: true
+  mainCardAt?: true
+  prelimsAt?: true
+  earlyPrelimsAt?: true
+  timezone?: true
+  status?: true
+  externalStatus?: true
+  venue?: true
+  city?: true
+  region?: true
+  country?: true
+  isPpv?: true
+  isTitleCard?: true
+  externalData?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -173,12 +253,26 @@ export type EventGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
 
 export type EventGroupByOutputType = {
   id: string
+  externalId: string
+  slug: string
   name: string
-  startAt: Date
-  endAt: Date | null
-  location: string | null
-  publicationStatus: string
-  publishedAt: Date | null
+  shortTitle: string | null
+  organization: string
+  sport: string
+  startAt: Date | null
+  mainCardAt: Date | null
+  prelimsAt: Date | null
+  earlyPrelimsAt: Date | null
+  timezone: string | null
+  status: string
+  externalStatus: string | null
+  venue: string | null
+  city: string | null
+  region: string | null
+  country: string | null
+  isPpv: boolean
+  isTitleCard: boolean
+  externalData: runtime.JsonValue | null
   createdAt: Date
   updatedAt: Date
   _count: EventCountAggregateOutputType | null
@@ -206,57 +300,110 @@ export type EventWhereInput = {
   OR?: Prisma.EventWhereInput[]
   NOT?: Prisma.EventWhereInput | Prisma.EventWhereInput[]
   id?: Prisma.StringFilter<"Event"> | string
+  externalId?: Prisma.StringFilter<"Event"> | string
+  slug?: Prisma.StringFilter<"Event"> | string
   name?: Prisma.StringFilter<"Event"> | string
-  startAt?: Prisma.DateTimeFilter<"Event"> | Date | string
-  endAt?: Prisma.DateTimeNullableFilter<"Event"> | Date | string | null
-  location?: Prisma.StringNullableFilter<"Event"> | string | null
-  publicationStatus?: Prisma.StringFilter<"Event"> | string
-  publishedAt?: Prisma.DateTimeNullableFilter<"Event"> | Date | string | null
+  shortTitle?: Prisma.StringNullableFilter<"Event"> | string | null
+  organization?: Prisma.StringFilter<"Event"> | string
+  sport?: Prisma.StringFilter<"Event"> | string
+  startAt?: Prisma.DateTimeNullableFilter<"Event"> | Date | string | null
+  mainCardAt?: Prisma.DateTimeNullableFilter<"Event"> | Date | string | null
+  prelimsAt?: Prisma.DateTimeNullableFilter<"Event"> | Date | string | null
+  earlyPrelimsAt?: Prisma.DateTimeNullableFilter<"Event"> | Date | string | null
+  timezone?: Prisma.StringNullableFilter<"Event"> | string | null
+  status?: Prisma.StringFilter<"Event"> | string
+  externalStatus?: Prisma.StringNullableFilter<"Event"> | string | null
+  venue?: Prisma.StringNullableFilter<"Event"> | string | null
+  city?: Prisma.StringNullableFilter<"Event"> | string | null
+  region?: Prisma.StringNullableFilter<"Event"> | string | null
+  country?: Prisma.StringNullableFilter<"Event"> | string | null
+  isPpv?: Prisma.BoolFilter<"Event"> | boolean
+  isTitleCard?: Prisma.BoolFilter<"Event"> | boolean
+  externalData?: Prisma.JsonNullableFilter<"Event">
   createdAt?: Prisma.DateTimeFilter<"Event"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Event"> | Date | string
   fights?: Prisma.FightListRelationFilter
-  sources?: Prisma.EventSourceListRelationFilter
 }
 
 export type EventOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  externalId?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  startAt?: Prisma.SortOrder
-  endAt?: Prisma.SortOrderInput | Prisma.SortOrder
-  location?: Prisma.SortOrderInput | Prisma.SortOrder
-  publicationStatus?: Prisma.SortOrder
-  publishedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  shortTitle?: Prisma.SortOrderInput | Prisma.SortOrder
+  organization?: Prisma.SortOrder
+  sport?: Prisma.SortOrder
+  startAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  mainCardAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  prelimsAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  earlyPrelimsAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  timezone?: Prisma.SortOrderInput | Prisma.SortOrder
+  status?: Prisma.SortOrder
+  externalStatus?: Prisma.SortOrderInput | Prisma.SortOrder
+  venue?: Prisma.SortOrderInput | Prisma.SortOrder
+  city?: Prisma.SortOrderInput | Prisma.SortOrder
+  region?: Prisma.SortOrderInput | Prisma.SortOrder
+  country?: Prisma.SortOrderInput | Prisma.SortOrder
+  isPpv?: Prisma.SortOrder
+  isTitleCard?: Prisma.SortOrder
+  externalData?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   fights?: Prisma.FightOrderByRelationAggregateInput
-  sources?: Prisma.EventSourceOrderByRelationAggregateInput
 }
 
 export type EventWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  externalId?: string
+  slug?: string
   AND?: Prisma.EventWhereInput | Prisma.EventWhereInput[]
   OR?: Prisma.EventWhereInput[]
   NOT?: Prisma.EventWhereInput | Prisma.EventWhereInput[]
   name?: Prisma.StringFilter<"Event"> | string
-  startAt?: Prisma.DateTimeFilter<"Event"> | Date | string
-  endAt?: Prisma.DateTimeNullableFilter<"Event"> | Date | string | null
-  location?: Prisma.StringNullableFilter<"Event"> | string | null
-  publicationStatus?: Prisma.StringFilter<"Event"> | string
-  publishedAt?: Prisma.DateTimeNullableFilter<"Event"> | Date | string | null
+  shortTitle?: Prisma.StringNullableFilter<"Event"> | string | null
+  organization?: Prisma.StringFilter<"Event"> | string
+  sport?: Prisma.StringFilter<"Event"> | string
+  startAt?: Prisma.DateTimeNullableFilter<"Event"> | Date | string | null
+  mainCardAt?: Prisma.DateTimeNullableFilter<"Event"> | Date | string | null
+  prelimsAt?: Prisma.DateTimeNullableFilter<"Event"> | Date | string | null
+  earlyPrelimsAt?: Prisma.DateTimeNullableFilter<"Event"> | Date | string | null
+  timezone?: Prisma.StringNullableFilter<"Event"> | string | null
+  status?: Prisma.StringFilter<"Event"> | string
+  externalStatus?: Prisma.StringNullableFilter<"Event"> | string | null
+  venue?: Prisma.StringNullableFilter<"Event"> | string | null
+  city?: Prisma.StringNullableFilter<"Event"> | string | null
+  region?: Prisma.StringNullableFilter<"Event"> | string | null
+  country?: Prisma.StringNullableFilter<"Event"> | string | null
+  isPpv?: Prisma.BoolFilter<"Event"> | boolean
+  isTitleCard?: Prisma.BoolFilter<"Event"> | boolean
+  externalData?: Prisma.JsonNullableFilter<"Event">
   createdAt?: Prisma.DateTimeFilter<"Event"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Event"> | Date | string
   fights?: Prisma.FightListRelationFilter
-  sources?: Prisma.EventSourceListRelationFilter
-}, "id">
+}, "id" | "externalId" | "slug">
 
 export type EventOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  externalId?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  startAt?: Prisma.SortOrder
-  endAt?: Prisma.SortOrderInput | Prisma.SortOrder
-  location?: Prisma.SortOrderInput | Prisma.SortOrder
-  publicationStatus?: Prisma.SortOrder
-  publishedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  shortTitle?: Prisma.SortOrderInput | Prisma.SortOrder
+  organization?: Prisma.SortOrder
+  sport?: Prisma.SortOrder
+  startAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  mainCardAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  prelimsAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  earlyPrelimsAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  timezone?: Prisma.SortOrderInput | Prisma.SortOrder
+  status?: Prisma.SortOrder
+  externalStatus?: Prisma.SortOrderInput | Prisma.SortOrder
+  venue?: Prisma.SortOrderInput | Prisma.SortOrder
+  city?: Prisma.SortOrderInput | Prisma.SortOrder
+  region?: Prisma.SortOrderInput | Prisma.SortOrder
+  country?: Prisma.SortOrderInput | Prisma.SortOrder
+  isPpv?: Prisma.SortOrder
+  isTitleCard?: Prisma.SortOrder
+  externalData?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.EventCountOrderByAggregateInput
@@ -269,140 +416,288 @@ export type EventScalarWhereWithAggregatesInput = {
   OR?: Prisma.EventScalarWhereWithAggregatesInput[]
   NOT?: Prisma.EventScalarWhereWithAggregatesInput | Prisma.EventScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Event"> | string
+  externalId?: Prisma.StringWithAggregatesFilter<"Event"> | string
+  slug?: Prisma.StringWithAggregatesFilter<"Event"> | string
   name?: Prisma.StringWithAggregatesFilter<"Event"> | string
-  startAt?: Prisma.DateTimeWithAggregatesFilter<"Event"> | Date | string
-  endAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Event"> | Date | string | null
-  location?: Prisma.StringNullableWithAggregatesFilter<"Event"> | string | null
-  publicationStatus?: Prisma.StringWithAggregatesFilter<"Event"> | string
-  publishedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Event"> | Date | string | null
+  shortTitle?: Prisma.StringNullableWithAggregatesFilter<"Event"> | string | null
+  organization?: Prisma.StringWithAggregatesFilter<"Event"> | string
+  sport?: Prisma.StringWithAggregatesFilter<"Event"> | string
+  startAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Event"> | Date | string | null
+  mainCardAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Event"> | Date | string | null
+  prelimsAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Event"> | Date | string | null
+  earlyPrelimsAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Event"> | Date | string | null
+  timezone?: Prisma.StringNullableWithAggregatesFilter<"Event"> | string | null
+  status?: Prisma.StringWithAggregatesFilter<"Event"> | string
+  externalStatus?: Prisma.StringNullableWithAggregatesFilter<"Event"> | string | null
+  venue?: Prisma.StringNullableWithAggregatesFilter<"Event"> | string | null
+  city?: Prisma.StringNullableWithAggregatesFilter<"Event"> | string | null
+  region?: Prisma.StringNullableWithAggregatesFilter<"Event"> | string | null
+  country?: Prisma.StringNullableWithAggregatesFilter<"Event"> | string | null
+  isPpv?: Prisma.BoolWithAggregatesFilter<"Event"> | boolean
+  isTitleCard?: Prisma.BoolWithAggregatesFilter<"Event"> | boolean
+  externalData?: Prisma.JsonNullableWithAggregatesFilter<"Event">
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Event"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Event"> | Date | string
 }
 
 export type EventCreateInput = {
   id?: string
+  externalId: string
+  slug: string
   name: string
-  startAt: Date | string
-  endAt?: Date | string | null
-  location?: string | null
-  publicationStatus?: string
-  publishedAt?: Date | string | null
+  shortTitle?: string | null
+  organization?: string
+  sport?: string
+  startAt?: Date | string | null
+  mainCardAt?: Date | string | null
+  prelimsAt?: Date | string | null
+  earlyPrelimsAt?: Date | string | null
+  timezone?: string | null
+  status?: string
+  externalStatus?: string | null
+  venue?: string | null
+  city?: string | null
+  region?: string | null
+  country?: string | null
+  isPpv?: boolean
+  isTitleCard?: boolean
+  externalData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   fights?: Prisma.FightCreateNestedManyWithoutEventInput
-  sources?: Prisma.EventSourceCreateNestedManyWithoutEventInput
 }
 
 export type EventUncheckedCreateInput = {
   id?: string
+  externalId: string
+  slug: string
   name: string
-  startAt: Date | string
-  endAt?: Date | string | null
-  location?: string | null
-  publicationStatus?: string
-  publishedAt?: Date | string | null
+  shortTitle?: string | null
+  organization?: string
+  sport?: string
+  startAt?: Date | string | null
+  mainCardAt?: Date | string | null
+  prelimsAt?: Date | string | null
+  earlyPrelimsAt?: Date | string | null
+  timezone?: string | null
+  status?: string
+  externalStatus?: string | null
+  venue?: string | null
+  city?: string | null
+  region?: string | null
+  country?: string | null
+  isPpv?: boolean
+  isTitleCard?: boolean
+  externalData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   fights?: Prisma.FightUncheckedCreateNestedManyWithoutEventInput
-  sources?: Prisma.EventSourceUncheckedCreateNestedManyWithoutEventInput
 }
 
 export type EventUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  externalId?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  publicationStatus?: Prisma.StringFieldUpdateOperationsInput | string
-  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  shortTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organization?: Prisma.StringFieldUpdateOperationsInput | string
+  sport?: Prisma.StringFieldUpdateOperationsInput | string
+  startAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mainCardAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  prelimsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  earlyPrelimsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  timezone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  externalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  venue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPpv?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isTitleCard?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  externalData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   fights?: Prisma.FightUpdateManyWithoutEventNestedInput
-  sources?: Prisma.EventSourceUpdateManyWithoutEventNestedInput
 }
 
 export type EventUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  externalId?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  publicationStatus?: Prisma.StringFieldUpdateOperationsInput | string
-  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  shortTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organization?: Prisma.StringFieldUpdateOperationsInput | string
+  sport?: Prisma.StringFieldUpdateOperationsInput | string
+  startAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mainCardAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  prelimsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  earlyPrelimsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  timezone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  externalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  venue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPpv?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isTitleCard?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  externalData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   fights?: Prisma.FightUncheckedUpdateManyWithoutEventNestedInput
-  sources?: Prisma.EventSourceUncheckedUpdateManyWithoutEventNestedInput
 }
 
 export type EventCreateManyInput = {
   id?: string
+  externalId: string
+  slug: string
   name: string
-  startAt: Date | string
-  endAt?: Date | string | null
-  location?: string | null
-  publicationStatus?: string
-  publishedAt?: Date | string | null
+  shortTitle?: string | null
+  organization?: string
+  sport?: string
+  startAt?: Date | string | null
+  mainCardAt?: Date | string | null
+  prelimsAt?: Date | string | null
+  earlyPrelimsAt?: Date | string | null
+  timezone?: string | null
+  status?: string
+  externalStatus?: string | null
+  venue?: string | null
+  city?: string | null
+  region?: string | null
+  country?: string | null
+  isPpv?: boolean
+  isTitleCard?: boolean
+  externalData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type EventUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  externalId?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  publicationStatus?: Prisma.StringFieldUpdateOperationsInput | string
-  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  shortTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organization?: Prisma.StringFieldUpdateOperationsInput | string
+  sport?: Prisma.StringFieldUpdateOperationsInput | string
+  startAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mainCardAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  prelimsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  earlyPrelimsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  timezone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  externalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  venue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPpv?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isTitleCard?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  externalData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type EventUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  externalId?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  publicationStatus?: Prisma.StringFieldUpdateOperationsInput | string
-  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  shortTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organization?: Prisma.StringFieldUpdateOperationsInput | string
+  sport?: Prisma.StringFieldUpdateOperationsInput | string
+  startAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mainCardAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  prelimsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  earlyPrelimsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  timezone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  externalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  venue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPpv?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isTitleCard?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  externalData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type EventCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  externalId?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  shortTitle?: Prisma.SortOrder
+  organization?: Prisma.SortOrder
+  sport?: Prisma.SortOrder
   startAt?: Prisma.SortOrder
-  endAt?: Prisma.SortOrder
-  location?: Prisma.SortOrder
-  publicationStatus?: Prisma.SortOrder
-  publishedAt?: Prisma.SortOrder
+  mainCardAt?: Prisma.SortOrder
+  prelimsAt?: Prisma.SortOrder
+  earlyPrelimsAt?: Prisma.SortOrder
+  timezone?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  externalStatus?: Prisma.SortOrder
+  venue?: Prisma.SortOrder
+  city?: Prisma.SortOrder
+  region?: Prisma.SortOrder
+  country?: Prisma.SortOrder
+  isPpv?: Prisma.SortOrder
+  isTitleCard?: Prisma.SortOrder
+  externalData?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type EventMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  externalId?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  shortTitle?: Prisma.SortOrder
+  organization?: Prisma.SortOrder
+  sport?: Prisma.SortOrder
   startAt?: Prisma.SortOrder
-  endAt?: Prisma.SortOrder
-  location?: Prisma.SortOrder
-  publicationStatus?: Prisma.SortOrder
-  publishedAt?: Prisma.SortOrder
+  mainCardAt?: Prisma.SortOrder
+  prelimsAt?: Prisma.SortOrder
+  earlyPrelimsAt?: Prisma.SortOrder
+  timezone?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  externalStatus?: Prisma.SortOrder
+  venue?: Prisma.SortOrder
+  city?: Prisma.SortOrder
+  region?: Prisma.SortOrder
+  country?: Prisma.SortOrder
+  isPpv?: Prisma.SortOrder
+  isTitleCard?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type EventMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  externalId?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  shortTitle?: Prisma.SortOrder
+  organization?: Prisma.SortOrder
+  sport?: Prisma.SortOrder
   startAt?: Prisma.SortOrder
-  endAt?: Prisma.SortOrder
-  location?: Prisma.SortOrder
-  publicationStatus?: Prisma.SortOrder
-  publishedAt?: Prisma.SortOrder
+  mainCardAt?: Prisma.SortOrder
+  prelimsAt?: Prisma.SortOrder
+  earlyPrelimsAt?: Prisma.SortOrder
+  timezone?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  externalStatus?: Prisma.SortOrder
+  venue?: Prisma.SortOrder
+  city?: Prisma.SortOrder
+  region?: Prisma.SortOrder
+  country?: Prisma.SortOrder
+  isPpv?: Prisma.SortOrder
+  isTitleCard?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -416,16 +711,20 @@ export type StringFieldUpdateOperationsInput = {
   set?: string
 }
 
-export type DateTimeFieldUpdateOperationsInput = {
-  set?: Date | string
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
 }
 
 export type NullableDateTimeFieldUpdateOperationsInput = {
   set?: Date | string | null
 }
 
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
+export type BoolFieldUpdateOperationsInput = {
+  set?: boolean
+}
+
+export type DateTimeFieldUpdateOperationsInput = {
+  set?: Date | string
 }
 
 export type EventCreateNestedOneWithoutFightsInput = {
@@ -442,44 +741,56 @@ export type EventUpdateOneRequiredWithoutFightsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.EventUpdateToOneWithWhereWithoutFightsInput, Prisma.EventUpdateWithoutFightsInput>, Prisma.EventUncheckedUpdateWithoutFightsInput>
 }
 
-export type EventCreateNestedOneWithoutSourcesInput = {
-  create?: Prisma.XOR<Prisma.EventCreateWithoutSourcesInput, Prisma.EventUncheckedCreateWithoutSourcesInput>
-  connectOrCreate?: Prisma.EventCreateOrConnectWithoutSourcesInput
-  connect?: Prisma.EventWhereUniqueInput
-}
-
-export type EventUpdateOneRequiredWithoutSourcesNestedInput = {
-  create?: Prisma.XOR<Prisma.EventCreateWithoutSourcesInput, Prisma.EventUncheckedCreateWithoutSourcesInput>
-  connectOrCreate?: Prisma.EventCreateOrConnectWithoutSourcesInput
-  upsert?: Prisma.EventUpsertWithoutSourcesInput
-  connect?: Prisma.EventWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.EventUpdateToOneWithWhereWithoutSourcesInput, Prisma.EventUpdateWithoutSourcesInput>, Prisma.EventUncheckedUpdateWithoutSourcesInput>
-}
-
 export type EventCreateWithoutFightsInput = {
   id?: string
+  externalId: string
+  slug: string
   name: string
-  startAt: Date | string
-  endAt?: Date | string | null
-  location?: string | null
-  publicationStatus?: string
-  publishedAt?: Date | string | null
+  shortTitle?: string | null
+  organization?: string
+  sport?: string
+  startAt?: Date | string | null
+  mainCardAt?: Date | string | null
+  prelimsAt?: Date | string | null
+  earlyPrelimsAt?: Date | string | null
+  timezone?: string | null
+  status?: string
+  externalStatus?: string | null
+  venue?: string | null
+  city?: string | null
+  region?: string | null
+  country?: string | null
+  isPpv?: boolean
+  isTitleCard?: boolean
+  externalData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
-  sources?: Prisma.EventSourceCreateNestedManyWithoutEventInput
 }
 
 export type EventUncheckedCreateWithoutFightsInput = {
   id?: string
+  externalId: string
+  slug: string
   name: string
-  startAt: Date | string
-  endAt?: Date | string | null
-  location?: string | null
-  publicationStatus?: string
-  publishedAt?: Date | string | null
+  shortTitle?: string | null
+  organization?: string
+  sport?: string
+  startAt?: Date | string | null
+  mainCardAt?: Date | string | null
+  prelimsAt?: Date | string | null
+  earlyPrelimsAt?: Date | string | null
+  timezone?: string | null
+  status?: string
+  externalStatus?: string | null
+  venue?: string | null
+  city?: string | null
+  region?: string | null
+  country?: string | null
+  isPpv?: boolean
+  isTitleCard?: boolean
+  externalData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
-  sources?: Prisma.EventSourceUncheckedCreateNestedManyWithoutEventInput
 }
 
 export type EventCreateOrConnectWithoutFightsInput = {
@@ -500,96 +811,54 @@ export type EventUpdateToOneWithWhereWithoutFightsInput = {
 
 export type EventUpdateWithoutFightsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  externalId?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  publicationStatus?: Prisma.StringFieldUpdateOperationsInput | string
-  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  shortTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organization?: Prisma.StringFieldUpdateOperationsInput | string
+  sport?: Prisma.StringFieldUpdateOperationsInput | string
+  startAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mainCardAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  prelimsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  earlyPrelimsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  timezone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  externalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  venue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPpv?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isTitleCard?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  externalData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  sources?: Prisma.EventSourceUpdateManyWithoutEventNestedInput
 }
 
 export type EventUncheckedUpdateWithoutFightsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  externalId?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  publicationStatus?: Prisma.StringFieldUpdateOperationsInput | string
-  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  shortTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organization?: Prisma.StringFieldUpdateOperationsInput | string
+  sport?: Prisma.StringFieldUpdateOperationsInput | string
+  startAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mainCardAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  prelimsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  earlyPrelimsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  timezone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  externalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  venue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPpv?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isTitleCard?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  externalData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  sources?: Prisma.EventSourceUncheckedUpdateManyWithoutEventNestedInput
-}
-
-export type EventCreateWithoutSourcesInput = {
-  id?: string
-  name: string
-  startAt: Date | string
-  endAt?: Date | string | null
-  location?: string | null
-  publicationStatus?: string
-  publishedAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  fights?: Prisma.FightCreateNestedManyWithoutEventInput
-}
-
-export type EventUncheckedCreateWithoutSourcesInput = {
-  id?: string
-  name: string
-  startAt: Date | string
-  endAt?: Date | string | null
-  location?: string | null
-  publicationStatus?: string
-  publishedAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  fights?: Prisma.FightUncheckedCreateNestedManyWithoutEventInput
-}
-
-export type EventCreateOrConnectWithoutSourcesInput = {
-  where: Prisma.EventWhereUniqueInput
-  create: Prisma.XOR<Prisma.EventCreateWithoutSourcesInput, Prisma.EventUncheckedCreateWithoutSourcesInput>
-}
-
-export type EventUpsertWithoutSourcesInput = {
-  update: Prisma.XOR<Prisma.EventUpdateWithoutSourcesInput, Prisma.EventUncheckedUpdateWithoutSourcesInput>
-  create: Prisma.XOR<Prisma.EventCreateWithoutSourcesInput, Prisma.EventUncheckedCreateWithoutSourcesInput>
-  where?: Prisma.EventWhereInput
-}
-
-export type EventUpdateToOneWithWhereWithoutSourcesInput = {
-  where?: Prisma.EventWhereInput
-  data: Prisma.XOR<Prisma.EventUpdateWithoutSourcesInput, Prisma.EventUncheckedUpdateWithoutSourcesInput>
-}
-
-export type EventUpdateWithoutSourcesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  publicationStatus?: Prisma.StringFieldUpdateOperationsInput | string
-  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  fights?: Prisma.FightUpdateManyWithoutEventNestedInput
-}
-
-export type EventUncheckedUpdateWithoutSourcesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  publicationStatus?: Prisma.StringFieldUpdateOperationsInput | string
-  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  fights?: Prisma.FightUncheckedUpdateManyWithoutEventNestedInput
 }
 
 
@@ -599,12 +868,10 @@ export type EventUncheckedUpdateWithoutSourcesInput = {
 
 export type EventCountOutputType = {
   fights: number
-  sources: number
 }
 
 export type EventCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   fights?: boolean | EventCountOutputTypeCountFightsArgs
-  sources?: boolean | EventCountOutputTypeCountSourcesArgs
 }
 
 /**
@@ -624,69 +891,116 @@ export type EventCountOutputTypeCountFightsArgs<ExtArgs extends runtime.Types.Ex
   where?: Prisma.FightWhereInput
 }
 
-/**
- * EventCountOutputType without action
- */
-export type EventCountOutputTypeCountSourcesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.EventSourceWhereInput
-}
-
 
 export type EventSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  externalId?: boolean
+  slug?: boolean
   name?: boolean
+  shortTitle?: boolean
+  organization?: boolean
+  sport?: boolean
   startAt?: boolean
-  endAt?: boolean
-  location?: boolean
-  publicationStatus?: boolean
-  publishedAt?: boolean
+  mainCardAt?: boolean
+  prelimsAt?: boolean
+  earlyPrelimsAt?: boolean
+  timezone?: boolean
+  status?: boolean
+  externalStatus?: boolean
+  venue?: boolean
+  city?: boolean
+  region?: boolean
+  country?: boolean
+  isPpv?: boolean
+  isTitleCard?: boolean
+  externalData?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   fights?: boolean | Prisma.Event$fightsArgs<ExtArgs>
-  sources?: boolean | Prisma.Event$sourcesArgs<ExtArgs>
   _count?: boolean | Prisma.EventCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["event"]>
 
 export type EventSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  externalId?: boolean
+  slug?: boolean
   name?: boolean
+  shortTitle?: boolean
+  organization?: boolean
+  sport?: boolean
   startAt?: boolean
-  endAt?: boolean
-  location?: boolean
-  publicationStatus?: boolean
-  publishedAt?: boolean
+  mainCardAt?: boolean
+  prelimsAt?: boolean
+  earlyPrelimsAt?: boolean
+  timezone?: boolean
+  status?: boolean
+  externalStatus?: boolean
+  venue?: boolean
+  city?: boolean
+  region?: boolean
+  country?: boolean
+  isPpv?: boolean
+  isTitleCard?: boolean
+  externalData?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["event"]>
 
 export type EventSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  externalId?: boolean
+  slug?: boolean
   name?: boolean
+  shortTitle?: boolean
+  organization?: boolean
+  sport?: boolean
   startAt?: boolean
-  endAt?: boolean
-  location?: boolean
-  publicationStatus?: boolean
-  publishedAt?: boolean
+  mainCardAt?: boolean
+  prelimsAt?: boolean
+  earlyPrelimsAt?: boolean
+  timezone?: boolean
+  status?: boolean
+  externalStatus?: boolean
+  venue?: boolean
+  city?: boolean
+  region?: boolean
+  country?: boolean
+  isPpv?: boolean
+  isTitleCard?: boolean
+  externalData?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["event"]>
 
 export type EventSelectScalar = {
   id?: boolean
+  externalId?: boolean
+  slug?: boolean
   name?: boolean
+  shortTitle?: boolean
+  organization?: boolean
+  sport?: boolean
   startAt?: boolean
-  endAt?: boolean
-  location?: boolean
-  publicationStatus?: boolean
-  publishedAt?: boolean
+  mainCardAt?: boolean
+  prelimsAt?: boolean
+  earlyPrelimsAt?: boolean
+  timezone?: boolean
+  status?: boolean
+  externalStatus?: boolean
+  venue?: boolean
+  city?: boolean
+  region?: boolean
+  country?: boolean
+  isPpv?: boolean
+  isTitleCard?: boolean
+  externalData?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type EventOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "startAt" | "endAt" | "location" | "publicationStatus" | "publishedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["event"]>
+export type EventOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "externalId" | "slug" | "name" | "shortTitle" | "organization" | "sport" | "startAt" | "mainCardAt" | "prelimsAt" | "earlyPrelimsAt" | "timezone" | "status" | "externalStatus" | "venue" | "city" | "region" | "country" | "isPpv" | "isTitleCard" | "externalData" | "createdAt" | "updatedAt", ExtArgs["result"]["event"]>
 export type EventInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   fights?: boolean | Prisma.Event$fightsArgs<ExtArgs>
-  sources?: boolean | Prisma.Event$sourcesArgs<ExtArgs>
   _count?: boolean | Prisma.EventCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type EventIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -696,16 +1010,29 @@ export type $EventPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   name: "Event"
   objects: {
     fights: Prisma.$FightPayload<ExtArgs>[]
-    sources: Prisma.$EventSourcePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
+    externalId: string
+    slug: string
     name: string
-    startAt: Date
-    endAt: Date | null
-    location: string | null
-    publicationStatus: string
-    publishedAt: Date | null
+    shortTitle: string | null
+    organization: string
+    sport: string
+    startAt: Date | null
+    mainCardAt: Date | null
+    prelimsAt: Date | null
+    earlyPrelimsAt: Date | null
+    timezone: string | null
+    status: string
+    externalStatus: string | null
+    venue: string | null
+    city: string | null
+    region: string | null
+    country: string | null
+    isPpv: boolean
+    isTitleCard: boolean
+    externalData: runtime.JsonValue | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["event"]>
@@ -1103,7 +1430,6 @@ readonly fields: EventFieldRefs;
 export interface Prisma__EventClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   fights<T extends Prisma.Event$fightsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Event$fightsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FightPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  sources<T extends Prisma.Event$sourcesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Event$sourcesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EventSourcePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1134,12 +1460,26 @@ export interface Prisma__EventClient<T, Null = never, ExtArgs extends runtime.Ty
  */
 export interface EventFieldRefs {
   readonly id: Prisma.FieldRef<"Event", 'String'>
+  readonly externalId: Prisma.FieldRef<"Event", 'String'>
+  readonly slug: Prisma.FieldRef<"Event", 'String'>
   readonly name: Prisma.FieldRef<"Event", 'String'>
+  readonly shortTitle: Prisma.FieldRef<"Event", 'String'>
+  readonly organization: Prisma.FieldRef<"Event", 'String'>
+  readonly sport: Prisma.FieldRef<"Event", 'String'>
   readonly startAt: Prisma.FieldRef<"Event", 'DateTime'>
-  readonly endAt: Prisma.FieldRef<"Event", 'DateTime'>
-  readonly location: Prisma.FieldRef<"Event", 'String'>
-  readonly publicationStatus: Prisma.FieldRef<"Event", 'String'>
-  readonly publishedAt: Prisma.FieldRef<"Event", 'DateTime'>
+  readonly mainCardAt: Prisma.FieldRef<"Event", 'DateTime'>
+  readonly prelimsAt: Prisma.FieldRef<"Event", 'DateTime'>
+  readonly earlyPrelimsAt: Prisma.FieldRef<"Event", 'DateTime'>
+  readonly timezone: Prisma.FieldRef<"Event", 'String'>
+  readonly status: Prisma.FieldRef<"Event", 'String'>
+  readonly externalStatus: Prisma.FieldRef<"Event", 'String'>
+  readonly venue: Prisma.FieldRef<"Event", 'String'>
+  readonly city: Prisma.FieldRef<"Event", 'String'>
+  readonly region: Prisma.FieldRef<"Event", 'String'>
+  readonly country: Prisma.FieldRef<"Event", 'String'>
+  readonly isPpv: Prisma.FieldRef<"Event", 'Boolean'>
+  readonly isTitleCard: Prisma.FieldRef<"Event", 'Boolean'>
+  readonly externalData: Prisma.FieldRef<"Event", 'Json'>
   readonly createdAt: Prisma.FieldRef<"Event", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Event", 'DateTime'>
 }
@@ -1556,30 +1896,6 @@ export type Event$fightsArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
   take?: number
   skip?: number
   distinct?: Prisma.FightScalarFieldEnum | Prisma.FightScalarFieldEnum[]
-}
-
-/**
- * Event.sources
- */
-export type Event$sourcesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the EventSource
-   */
-  select?: Prisma.EventSourceSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the EventSource
-   */
-  omit?: Prisma.EventSourceOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.EventSourceInclude<ExtArgs> | null
-  where?: Prisma.EventSourceWhereInput
-  orderBy?: Prisma.EventSourceOrderByWithRelationInput | Prisma.EventSourceOrderByWithRelationInput[]
-  cursor?: Prisma.EventSourceWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.EventSourceScalarFieldEnum | Prisma.EventSourceScalarFieldEnum[]
 }
 
 /**
